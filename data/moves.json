@@ -1,0 +1,528 @@
+[
+ {
+  "p": 30,
+  "from": "cb",
+  "to": "aab",
+  "fromRole": "Лицензиялаш ва рухсат бериш тартиботи департаменти директори",
+  "toRole": "Бошқарув раиси ўринбосари",
+  "fromLevel": "head",
+  "toLevel": "deputy",
+  "date": "2026-12-22",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   40,
+   390
+  ],
+  "seen": false,
+  "name": "Зохиджон Закиржанович Зуннунов"
+ },
+ {
+  "p": 108,
+  "from": "octo",
+  "to": "xalq",
+  "fromRole": "Бошқарув раиси ўринбосари",
+  "toRole": "Бошқарув раиси ўринбосари",
+  "fromLevel": "deputy",
+  "toLevel": "deputy",
+  "date": "2026-12-16",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   324,
+   387
+  ],
+  "seen": false,
+  "name": "Баходир Алимович Мирзаев"
+ },
+ {
+  "p": 280,
+  "from": "kdb",
+  "to": "ipoteka",
+  "fromRole": "Бошқарув раиси ўринбосари",
+  "toRole": "Бошқарув раиси ўринбосари",
+  "fromLevel": "deputy",
+  "toLevel": "deputy",
+  "date": "2026-12-14",
+  "left": "2026-11-30",
+  "gap": 14,
+  "direct": false,
+  "posts": [
+   375,
+   386
+  ],
+  "seen": false,
+  "name": "Бобир Баходирович Ашрафханов"
+ },
+ {
+  "p": 256,
+  "from": "ipoteka",
+  "to": "tbc",
+  "fromRole": "Бошқарув раиси ўринбосари, Операцион блок раҳбари",
+  "toRole": "Бошқарув раиси ўринбосари — Операцион директор (COO)",
+  "fromLevel": "deputy",
+  "toLevel": "deputy",
+  "date": "2026-12-11",
+  "left": "2026-09-17",
+  "gap": 85,
+  "direct": false,
+  "posts": [
+   328,
+   385
+  ],
+  "seen": false,
+  "name": "Максим Валерьевич Быков"
+ },
+ {
+  "p": 64,
+  "from": "poytaxt",
+  "to": "aab",
+  "fromRole": "Бошқарув раиси",
+  "toRole": "Бошқарув раисининг биринчи ўринбосари",
+  "fromLevel": "chair",
+  "toLevel": "first",
+  "date": "2026-11-27",
+  "left": "2026-04-20",
+  "gap": 221,
+  "direct": false,
+  "posts": [
+   220,
+   368
+  ],
+  "seen": false,
+  "name": "Дилшод Акмалевич Пулатов"
+ },
+ {
+  "p": 85,
+  "from": "aab",
+  "to": "apex",
+  "fromRole": "Бошқарув раиси ўринбосари",
+  "toRole": "Бошқарув раиси ўринбосари",
+  "fromLevel": "deputy",
+  "toLevel": "deputy",
+  "date": "2026-11-16",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   97,
+   360
+  ],
+  "seen": false,
+  "name": "Акмал Шуҳратович Мансуров"
+ },
+ {
+  "p": 255,
+  "from": "ipoteka",
+  "to": "asaka",
+  "fromRole": "Бошқарув раиси ўринбосари, Корпоратив банк хизматлари ва бозор инструментлари блоки раҳбари",
+  "toRole": "Бошқарув раиси",
+  "fromLevel": "deputy",
+  "toLevel": "chair",
+  "date": "2026-11-11",
+  "left": "2026-09-17",
+  "gap": 55,
+  "direct": false,
+  "posts": [
+   327,
+   357
+  ],
+  "seen": false,
+  "name": "Иракли Давидович Элашвили"
+ },
+ {
+  "p": 71,
+  "from": "apex",
+  "to": "garant",
+  "fromRole": "Бошқарув раиси ўринбосари",
+  "toRole": "Бошқарув раисининг биринчи ўринбосари",
+  "fromLevel": "deputy",
+  "toLevel": "first",
+  "date": "2026-11-10",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   334,
+   356
+  ],
+  "seen": false,
+  "name": "Шароф Ренатович Икрамов"
+ },
+ {
+  "p": 98,
+  "from": "xalq",
+  "to": "tenge",
+  "fromRole": "Стратегия департаменти директори",
+  "toRole": "Бошқарув раисининг биринчи ўринбосари",
+  "fromLevel": "head",
+  "toLevel": "first",
+  "date": "2026-09-16",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   110,
+   326
+  ],
+  "seen": false,
+  "name": "Жамшид Рахматбоевич Хайруллаев"
+ },
+ {
+  "p": 108,
+  "from": "garant",
+  "to": "octo",
+  "fromRole": "Бошқарув раисининг биринчи ўринбосари",
+  "toRole": "Бошқарув раиси ўринбосари",
+  "fromLevel": "first",
+  "toLevel": "deputy",
+  "date": "2026-09-11",
+  "left": "2026-02-04",
+  "gap": 219,
+  "direct": false,
+  "posts": [
+   173,
+   324
+  ],
+  "seen": false,
+  "name": "Баходир Алимович Мирзаев"
+ },
+ {
+  "p": 169,
+  "from": "octo",
+  "to": "humo",
+  "fromRole": "Бош бухгалтер",
+  "toRole": "Бош бухгалтер",
+  "fromLevel": "exec",
+  "toLevel": "exec",
+  "date": "2026-07-24",
+  "left": "2026-03-06",
+  "gap": 140,
+  "direct": false,
+  "posts": [
+   193,
+   294
+  ],
+  "seen": false,
+  "name": "Нодира Акаидиновна Асатова"
+ },
+ {
+  "p": 186,
+  "from": "sqb",
+  "to": "prez",
+  "fromRole": "Бошқарув раиси ўринбосари",
+  "toRole": "Банклар тизимидаги муаммоларни таҳлил қилиш бўйича лойиҳа офисининг сектор мудири",
+  "fromLevel": "deputy",
+  "toLevel": "head",
+  "date": "2026-07-15",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   216,
+   290
+  ],
+  "seen": false,
+  "name": "Фаррух Талипжанович Абдурахманов"
+ },
+ {
+  "p": 114,
+  "from": "kapital",
+  "to": "universal",
+  "fromRole": "Бошқарув раиси ўринбосари",
+  "toRole": "Кузатув кенгаши раисининг маслаҳатчиси",
+  "fromLevel": "deputy",
+  "toLevel": "adviser",
+  "date": "2026-06-19",
+  "left": "2026-03-31",
+  "gap": 80,
+  "direct": false,
+  "posts": [
+   208,
+   273
+  ],
+  "seen": false,
+  "name": "Улуғбек Ўктамович Таваккалов"
+ },
+ {
+  "p": 174,
+  "from": "anor",
+  "to": "mkb",
+  "fromRole": "Бошқарув раиси ўринбосари, бошқарув аъзоси",
+  "toRole": "Бошқарув раиси",
+  "fromLevel": "deputy",
+  "toLevel": "chair",
+  "date": "2026-06-12",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   200,
+   265
+  ],
+  "seen": false,
+  "name": "Малик Абдуахатович Авазов"
+ },
+ {
+  "p": 184,
+  "from": "tbc",
+  "to": "sss",
+  "fromRole": "Бошқарув раиси маслаҳатчиси",
+  "toRole": "Директор",
+  "fromLevel": "adviser",
+  "toLevel": "chair",
+  "date": "2026-05-18",
+  "left": "2026-04-07",
+  "gap": 41,
+  "direct": false,
+  "posts": [
+   213,
+   248
+  ],
+  "seen": false,
+  "name": "Шухратбек Равшанбекович Курбанов"
+ },
+ {
+  "p": 24,
+  "from": "humo",
+  "to": "abm",
+  "fromRole": "Бошқарув раиси",
+  "toRole": "Директорининг Рақамли молиявий ечимлар бўйича ўринбосари",
+  "fromLevel": "chair",
+  "toLevel": "deputy",
+  "date": "2026-05-15",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   55,
+   246
+  ],
+  "seen": false,
+  "name": "Мақсаджон Мансурович Мухитдинов"
+ },
+ {
+  "p": 138,
+  "from": "mkb",
+  "to": "moa",
+  "fromRole": "Бошқарув раиси",
+  "toRole": "Вазир ўринбосари – Чорвачилик ва яйлов хўжалигини ривожлантириш агентлиги директори",
+  "fromLevel": "chair",
+  "toLevel": "deputy",
+  "date": "2026-05-12",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   158,
+   239
+  ],
+  "seen": false,
+  "name": "Ориф Алибоевич Бутаев"
+ },
+ {
+  "p": 194,
+  "from": "mof",
+  "to": "moh",
+  "fromRole": "Вазир ўринбосари — давлат-хусусий шерикликни ривожлантириш департаменти директори",
+  "toRole": "Вазир ўринбосари",
+  "fromLevel": "deputy",
+  "toLevel": "deputy",
+  "date": "2026-05-05",
+  "left": "2026-05-05",
+  "gap": 0,
+  "direct": true,
+  "posts": [
+   230
+  ],
+  "seen": false,
+  "name": "Илхомжон Ўринбой ўғли Умрзақов"
+ },
+ {
+  "p": 46,
+  "from": "poytaxt",
+  "to": "aab",
+  "fromRole": "Бошқарув раиси ўринбосари",
+  "toRole": "Блок раҳбари",
+  "fromLevel": "deputy",
+  "toLevel": "head",
+  "date": "2026-04-17",
+  "left": "2026-04-17",
+  "gap": 0,
+  "direct": true,
+  "posts": [
+   218
+  ],
+  "seen": false,
+  "name": "Аброр Кадирович Тургунов"
+ },
+ {
+  "p": 103,
+  "from": "aab",
+  "to": "hayot",
+  "fromRole": "Бошқарув раисининг биринчи ўринбосари",
+  "toRole": "Бошқарув раиси ўринбосари",
+  "fromLevel": "first",
+  "toLevel": "deputy",
+  "date": "2026-03-17",
+  "left": null,
+  "gap": null,
+  "direct": false,
+  "posts": [
+   118,
+   201
+  ],
+  "seen": false,
+  "name": "Обиджон Одилович Норкулов"
+ },
+ {
+  "p": 173,
+  "from": "trast",
+  "to": "apex",
+  "fromRole": "Юридик департамент директори, бошқарув аъзоси",
+  "toRole": "Юридик департаменти директори",
+  "fromLevel": "exec",
+  "toLevel": "head",
+  "date": "2026-03-13",
+  "left": "2026-03-13",
+  "gap": 0,
+  "direct": true,
+  "posts": [
+   199
+  ],
+  "seen": false,
+  "name": "Олимхон Асатулла ўғли Хикматуллаев"
+ },
+ {
+  "p": 174,
+  "from": "ipak",
+  "to": "anor",
+  "fromRole": "Бошқарув раиси ўринбосари",
+  "toRole": "Бошқарув раиси ўринбосари, бошқарув аъзоси",
+  "fromLevel": "deputy",
+  "toLevel": "deputy",
+  "date": "2026-03-13",
+  "left": "2026-03-13",
+  "gap": 0,
+  "direct": true,
+  "posts": [
+   200
+  ],
+  "seen": false,
+  "name": "Малик Абдуахатович Авазов"
+ },
+ {
+  "p": 109,
+  "from": "infin",
+  "to": "octo",
+  "fromRole": "Бош бухгалтер",
+  "toRole": "Бош бухгалтер — бошқарув аъзоси",
+  "fromLevel": "exec",
+  "toLevel": "exec",
+  "date": "2026-03-06",
+  "left": "2025-11-10",
+  "gap": 116,
+  "direct": false,
+  "posts": [
+   124,
+   194
+  ],
+  "seen": false,
+  "name": "Дилрабо Нормаматовна Аллаёрова"
+ },
+ {
+  "p": 17,
+  "from": "apex",
+  "to": "anor",
+  "fromRole": "Бошқарув раиси",
+  "toRole": "Кузатув кенгаши раисининг катта маслаҳатчиси",
+  "fromLevel": "chair",
+  "toLevel": "adviser",
+  "date": "2026-01-07",
+  "left": "2025-12-11",
+  "gap": 27,
+  "direct": false,
+  "posts": [
+   147,
+   159
+  ],
+  "seen": false,
+  "name": "Сергей Абдулҳаевич Гимадиев"
+ },
+ {
+  "p": 120,
+  "from": "infin",
+  "to": "apex",
+  "fromRole": "Бошқарув раиси",
+  "toRole": "Бошқарув раисининг биринчи ўринбосари",
+  "fromLevel": "chair",
+  "toLevel": "first",
+  "date": "2025-12-04",
+  "left": "2025-11-28",
+  "gap": 6,
+  "direct": false,
+  "posts": [
+   135,
+   142
+  ],
+  "seen": false,
+  "name": "Ольга Леонидовна Нуманова"
+ },
+ {
+  "p": 34,
+  "from": "cb",
+  "to": "mkb",
+  "fromRole": "Раис ўринбосари",
+  "toRole": "Бошқарув раиси ўринбосари",
+  "fromLevel": "deputy",
+  "toLevel": "deputy",
+  "date": "2025-10-30",
+  "left": "2025-10-28",
+  "gap": 2,
+  "direct": false,
+  "posts": [
+   115,
+   117
+  ],
+  "seen": false,
+  "name": "Содир Адилович Мелибаев"
+ },
+ {
+  "p": 86,
+  "from": "mkb",
+  "to": "ssp",
+  "fromRole": "Бошқарув раиси ўринбосари",
+  "toRole": "Раиснинг хотин-қизлар ва ёшлар тадбиркорлигини ривожлантириш ҳамда тадбиркорлик асосларига ўқувларни ташкил этиш бўйича ўринбосари",
+  "fromLevel": "deputy",
+  "toLevel": "deputy",
+  "date": "2025-10-09",
+  "left": null,
+  "gap": null,
+  "direct": true,
+  "posts": [
+   98
+  ],
+  "seen": false,
+  "name": "Шахло Алимбаевна Ибрагимова"
+ },
+ {
+  "p": 9,
+  "from": "tbc",
+  "to": "uzum",
+  "fromRole": "Халқаро назорат ва Комплаенс назорат департаменти директори",
+  "toRole": "Комплаенс назорат департаменти директори",
+  "fromLevel": "head",
+  "toLevel": "head",
+  "date": "2025-04-25",
+  "left": null,
+  "gap": null,
+  "direct": true,
+  "posts": [
+   18
+  ],
+  "seen": false,
+  "name": "Амирхон Акрамович Ходжаев"
+ }
+]

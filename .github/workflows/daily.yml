@@ -1,0 +1,55 @@
+name: Kunlik yangilash
+
+on:
+  schedule:
+    - cron: "17 16 * * *"      # har kuni 21:17 (Toshkent, UTC+5)
+  workflow_dispatch:           # Actions bo'limidan qo'lda ishga tushirish
+    inputs:
+      full:
+        description: "Kanalni boshidan to'liq o'qish"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kunlik
+  cancel-in-progress: false
+
+jobs:
+  yangilash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Sinovlar
+        run: python -m unittest discover -s tests
+      - name: Postlarni yig'ish va tahlil
+        run: python run.py ${{ inputs.full && '--full' || '' }}
+      - name: Ma'lumotlarni saqlash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site
+          if ! git diff --cached --quiet; then
+            git commit -m "Kunlik yangilash $(TZ=Asia/Tashkent date +%F)"
+            git pull --rebase
+            git push
+          fi
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

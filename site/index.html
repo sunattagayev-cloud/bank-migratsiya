@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bank kadrlari migratsiyasi</title>
+<meta name="claude:search" content="Dashboard of job changes among managers in Uzbekistan's banks and fintech, built from a public Telegram channel. A flow diagram shows who moved from which organisation to which, with bank balances, a monthly chart and birthdays by month and searchable personal cards with related posts. Deep green first screen, white sections below. Also called bank staff migration tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1614);--ink:light-dark(#14201d,#e9efec);--mut:light-dark(#5a6864,#9db0aa);--rule:light-dark(#dbe3e0,#2a3632);--soft:light-dark(#f1f6ef,#17211e);--green:light-dark(#00463c,#00332c);--lime:#e6f5c8;--in:light-dark(#007556,#2fa58f);--out:light-dark(#f0694f,#e8654f);--coral:#ff7d68;--link:light-dark(#006553,#7fd3c0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,34px)}p{margin:0}a{color:var(--link)}
+.band{padding:clamp(28px,4vw,60px) max(16px,calc((100vw - 1240px)/2))}
+@media(max-width:1300px){.band{padding-inline:max(16px,4vw)}}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);padding:0 12px;max-width:100%}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row label{display:grid;gap:4px;font-size:14px}
+.sub{color:var(--mut);max-width:68ch;margin-top:8px}[hidden]{display:none!important}
+.lnk{border:0;background:none;padding:0;min-height:0;color:var(--link);text-align:start;font-weight:600;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}.lnk:hover{text-decoration-color:currentColor}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--green);color:#fff;padding-top:20px}
+#top .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-size:15px;padding-bottom:14px;border-bottom:1px solid #ffffff40}
+#top .bar b{font-weight:600}#top .bar a{color:var(--lime)}
+#top button,#top select{background:#ffffff14;border-color:#ffffff59;color:#fff}#top option{background:#00463c;color:#fff}
+#top h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin-top:clamp(18px,2.6vw,34px)}
+#top .sub{color:#d5e4df}
+#top .row{margin-top:20px}
+#flow{display:block;width:100%;margin-top:22px;overflow:visible;touch-action:manipulation}
+#flow text{font:13px Inter,system-ui,sans-serif;fill:#fff}#flow .org{font-size:14px;font-weight:600;cursor:pointer}#flow .org:hover{text-decoration:underline}
+#flow .r{cursor:pointer;outline:none}#flow .r path{fill:none;stroke:var(--lime);stroke-opacity:.3;transition:stroke-opacity .15s}
+#flow .r.x2 path{stroke:var(--coral);stroke-opacity:.62}#flow .r text{pointer-events:none}
+#flow.f .r path{stroke-opacity:.1}#flow.f .r text{opacity:.25}#flow .r.on path{stroke-opacity:.85!important}#flow .r.on text{opacity:1!important;font-weight:600}#flow .r:not(.x2).on text{fill:#0b2a24}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:#d5e4df;margin-top:14px}.key i{display:inline-block;width:26px;height:10px;margin-right:8px;background:var(--lime);opacity:.45}.key i.c{background:var(--coral);opacity:.8}
+#figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:26px;border-top:1px solid #ffffff40}
+#figs div{padding-top:14px}#figs .num{font-size:clamp(32px,4.4vw,50px);display:block}#figs span{font-size:15px;color:#d5e4df;line-height:1.35;display:block;margin-top:4px}
+@media(max-width:700px){#figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#tip{position:fixed;z-index:20;pointer-events:none;max-width:min(320px,90vw);background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:10px 12px;border-radius:6px;box-shadow:0 6px 24px #0005}#tip b{display:block}
+</style>
+<header id="top" class="band">
+  <div class="bar"><b>Bank kadrlari migratsiyasi</b><span id="upd"></span><button id="script" type="button" aria-label="Ismlar yozuvini almashtirish">Кирилл</button></div>
+  <h1 id="title">Oʻtishlar yuklanmoqda</h1>
+  <p class="sub" id="lead"></p>
+  <div class="row">
+    <label>Davr<select id="period"></select></label>
+    <label>Yoʻnalish<select id="scope"><option value="all">Barcha tashkilotlar</option><option value="bank">Faqat bankdan bankka</option></select></label>
+    <label>Tashkilot<select id="org"></select></label>
+    <button id="reset" type="button" hidden>Filtrni tozalash</button>
+  </div>
+  <svg id="flow" role="group" aria-label="Kim qaysi tashkilotdan qaysi tashkilotga oʻtgani"></svg>
+  <div class="key"><span><i></i>bitta oʻtish, chiziqni bossangiz kartochka ochiladi</span><span id="k2"><i class="c"></i>ikki va undan koʻp marta oʻtganlar</span></div>
+  <div id="figs"></div>
+</header>
+
+<style>
+#moves table{width:100%;border-collapse:collapse;margin-top:20px}#moves th{font-size:14px;font-weight:600;color:var(--mut);text-align:start;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+#moves td{padding:13px 12px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}#moves td small,.sm{display:block;font-size:14px;color:var(--mut);line-height:1.4}
+#moves td:first-child{white-space:nowrap}#moves col:nth-child(1){width:118px}#moves col:nth-child(2){width:23%}#moves col:nth-child(5){width:150px}
+.more{margin-top:18px}
+@media(max-width:760px){#moves table,#moves tbody{display:block}#moves thead,#moves colgroup{display:none}#moves tr{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--rule)}#moves td{border:0;padding:0}#moves td[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-size:14px}}
+</style>
+<section id="moves" class="band">
+  <h2>Kim qayerdan qayerga oʻtdi</h2>
+  <p class="sub">Oʻtish shaxsning ketma-ket ikki eʼlonidagi tashkilotlarni solishtirib aniqlanadi. Tanaffus faqat ketish sanasi eʼlon qilingan boʻlsa hisoblanadi.</p>
+  <table><colgroup><col><col><col><col><col></colgroup><thead><tr><th>Sana</th><th>Shaxs</th><th>Qayerdan</th><th>Qayerga</th><th>Tanaffus</th></tr></thead><tbody id="mrows"></tbody></table>
+  <button class="more" id="mmore" type="button"></button>
+</section>
+
+<style>
+#stats{background:var(--soft);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px clamp(28px,5vw,72px);align-items:start}
+@media(max-width:900px){#stats{grid-template-columns:minmax(0,1fr)}}
+.leg{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px;margin-top:12px}.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.bal{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 2px;width:100%;min-height:34px;border:0;border-radius:4px;background:none;padding:3px 0;text-align:start;font-size:15px}
+.bal:hover,.bal[aria-pressed=true]{background:light-dark(#dfeadd,#22302c)}.bal span{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-size:14px}.bal span:nth-child(2){justify-content:flex-end}
+.bal i{height:16px;display:block;flex:none}.bal .o{background:var(--out);border-radius:4px 0 0 4px}.bal .i{background:var(--in);border-radius:0 4px 4px 0}
+#mon{display:block;width:100%;height:230px;margin-top:10px}#mon text{font:13px Inter,system-ui,sans-serif;fill:var(--mut)}
+#last{list-style:none;margin:14px 0 0;padding:0}#last li{padding:11px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;font-size:15px}#last time{white-space:nowrap;color:var(--mut);font-size:14px;padding-top:1px}
+</style>
+<section id="stats" class="band">
+  <div>
+    <h2>Tashkilotlar boʻyicha tayinlangan va ketganlar</h2>
+    <p class="sub">Bir tashkilot ichida lavozimi oʻzgargani maʼlum boʻlganlar kirmaydi. Kanal oldingi ish joyini har doim ham yozmaydi, shuning uchun tayinlanganlarning bir qismi avval ham shu yerda ishlagan boʻlishi mumkin.</p>
+    <div class="leg"><span><i style="background:var(--out)"></i>Ketgan</span><span><i style="background:var(--in)"></i>Tayinlangan</span></div>
+    <div id="bal" style="margin-top:10px"></div>
+    <button class="more" id="bmore" type="button"></button>
+  </div>
+  <div>
+    <h2 id="mont">Oylar kesimida</h2>
+    <p class="sub" id="monsub"></p>
+    <svg id="mon" role="img" aria-label="Oylar boʻyicha tayinlov va ketishlar soni"></svg>
+    <h2 style="margin-top:34px">Soʻnggi eʼlonlar</h2>
+    <ul id="last"></ul>
+  </div>
+</section>
+
+<style>
+#mons{display:grid;grid-template-columns:minmax(130px,1.7fr) repeat(12,minmax(0,1fr));gap:6px;margin-top:20px}
+#mons button{padding:6px 4px;line-height:1.25;font-size:15px;min-height:54px}#mons small{display:block;font-size:13px;color:var(--mut)}
+#mons [aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}#mons [aria-pressed=true] small{color:#d5e4df}
+@media(max-width:900px){#mons{grid-template-columns:repeat(6,minmax(0,1fr))}#mons button:first-child{grid-column:1/-1;min-height:44px}#mons button:first-child small{display:inline}}
+#bd{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+#bd li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule);line-height:1.4}
+#bd time{text-align:center;color:var(--mut);font-size:14px;line-height:1.2}#bd time .num{display:block;font-size:32px;color:var(--ink)}
+#bd .now time{background:var(--green);color:#d5e4df;border-radius:6px;padding:8px 0;align-self:start}#bd .now time .num{color:#fff}
+#bd .age{display:block;font-size:15px}#bd .now .age{font-weight:600}
+</style>
+<section id="bdays" class="band">
+  <h2>Tugʻilgan kunlar</h2>
+  <p class="sub" id="bdsub"></p>
+  <div id="mons" role="group" aria-label="Davrni tanlash"></div>
+  <ul id="bd" aria-live="polite"></ul>
+</section>
+
+<style>
+#people{background:var(--soft)}#people .row{margin-top:20px}#people .row label{flex:1 1 150px}#people .row label:first-child{flex-basis:260px}#people select{width:100%}
+@media(max-width:600px){#people .row label{flex-basis:44%}#people .row label:first-child{flex-basis:100%}#top .row label:last-of-type{flex:1 1 100%}#org{width:100%}}
+#cnt{margin:18px 0 12px;color:var(--mut)}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-content:start;padding:16px;text-align:start;border:1px solid var(--rule);border-radius:8px;background:var(--bg);min-height:150px;line-height:1.4}
+.card:hover{border-color:var(--in)}.card .ph{grid-row:span 4}
+.ph{width:64px;height:76px;border-radius:6px;object-fit:cover;object-position:50% 15%;background:var(--green);color:var(--lime);display:grid;place-items:center;font:700 22px "Inter Tight",Inter,sans-serif}
+.card b{font-weight:600}.card .role{font-size:15px}.card .path{font-size:14px;color:var(--mut)}.card .path em{font-style:normal;color:var(--out);font-weight:600}
+.st{font-size:14px;color:var(--mut)}.st::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--in)}.st.q::before{background:var(--out)}.st.n::before{background:none;border:2px solid var(--mut)}
+dialog{border:0;border-radius:10px;padding:0;width:min(720px,calc(100vw - 24px));max-height:min(88vh,900px);background:var(--bg);color:var(--ink);box-shadow:0 20px 70px #0007}dialog::backdrop{background:#001f1ab8}
+#dlg header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;padding:22px;background:var(--green);color:#fff;align-items:start}#dlg header .ph{width:96px;height:116px;font-size:32px;background:#ffffff1f}
+#dlg header h2{font-size:27px}#dlg header p{color:#d5e4df;margin-top:6px}#dlg header button{background:none;border-color:#ffffff59;color:#fff;width:44px;padding:0;font-size:20px}
+#dlg .in{padding:22px}#dlg dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--rule)}#dlg dt{font-size:14px;color:var(--mut)}#dlg dd{margin:2px 0 0;font-weight:600}
+#tl{list-style:none;margin:16px 0 0;padding:0}#tl li{position:relative;padding:0 0 20px 26px;border-inline-start:2px solid var(--rule);margin-inline-start:6px}#tl li:last-child{border-color:transparent;padding-bottom:0}
+#tl li::before{content:"";position:absolute;inset-inline-start:-8px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--mut)}#tl .in-::before{background:var(--in);border-color:var(--in)}#tl .out-::before{background:var(--out);border-color:var(--out)}
+#tl time{font-size:14px;color:var(--mut)}#tl q{display:block;quotes:none;font-size:14px;color:var(--mut);margin-top:4px;overflow-wrap:anywhere}
+@media(max-width:520px){#dlg header{grid-template-columns:auto minmax(0,1fr);position:relative;padding:18px}#dlg header button{position:absolute;right:10px;top:10px}#dlg header h2{font-size:22px;padding-right:44px}#dlg header .ph{width:72px;height:88px}}
+</style>
+<section id="people" class="band">
+  <h2>Shaxsiy kartochkalar</h2>
+  <p class="sub">Har bir kartochka shaxs haqidagi barcha eʼlonlarni birlashtiradi. Lavozim oxirgi eʼlon holatiga koʻra koʻrsatilgan.</p>
+  <div class="row">
+    <label>Ism yoki lavozim boʻyicha qidirish<input id="q" type="search" autocomplete="off" placeholder="Masalan: Mirzayev yoki Мирзаев"></label>
+    <label>Tashkilot<select id="org2"></select></label>
+    <label>Holati<select id="stf"><option value="">Barchasi</option><option value="moved">Tashkilot almashtirgan</option><option value="left">Ketgan, yangi joyi nomaʼlum</option><option value="new">Oxirgi 90 kunda yangilik bor</option></select></label>
+    <label>Lavozim darajasi<select id="lvl"></select></label>
+    <label>Tartib<select id="sort"><option value="d">Soʻnggi eʼlon</option><option value="n">Alifbo</option><option value="m">Oʻtishlar soni</option></select></label>
+  </div>
+  <p id="cnt" aria-live="polite"></p>
+  <div id="cards"></div>
+  <button class="more" id="cmore" type="button"></button>
+</section>
+<footer class="band" style="background:var(--green);color:#d5e4df;font-size:15px"><div style="max-width:76ch" id="foot"></div></footer>
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+<div id="tip" hidden></div>
+
+<script src="data/data.js"></script>
+<script>
+{
+const D = window.DATA, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if (!D) $('title').textContent = 'Maʼlumot topilmadi. Avval python run.py buyrugʻini ishga tushiring.';
+else {
+/* ---------- yozuv: kirill -> lotin ---------- */
+const T = {а:'a',б:'b',в:'v',г:'g',д:'d',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'ʼ',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ё:'yo',ў:'oʻ',қ:'q',ғ:'gʻ',ҳ:'h'};
+const lat = s => String(s ?? '').replace(/Дж/g, 'Ж').replace(/дж/g, 'ж').replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, (c, i, all) => {
+  const l = c.toLowerCase(), up = c !== l, p = (all[i-1] || ' ').toLowerCase();
+  let o = l === 'е' ? (/[аеёиоуўэюяъь]/.test(p) || !/[а-яёўқғҳ]/.test(p) ? 'ye' : 'e') : l === 'ъ' && /е/i.test(all[i+1] || '') ? '' : T[l];
+  if (!up) return o;
+  const next = all[i+1] || '';
+  return next && next === next.toUpperCase() && next !== next.toLowerCase() ? o.toUpperCase() : o.charAt(0).toUpperCase() + o.slice(1);
+});
+let cyr = false; try { cyr = localStorage.getItem('yozuv') === 'k'; } catch {}
+const tr = s => cyr ? String(s ?? '') : lat(s);
+const fold = s => lat(s).toLowerCase().replace(/[ʻʼ'`’‘"]/g, '').replace(/x/g, 'h').replace(/q/g, 'k').replace(/dj/g, 'j');
+
+/* ---------- yordamchilar ---------- */
+const MON = ['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'];
+const dt = s => { const [y, m, d] = s.split('-'); return `${+d}-${MON[m-1]} ${y}`; };
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const now = D.updated.slice(0, 10), P = D.persons, O = D.orgs, on = k => O[k]?.n ?? k, os = k => O[k]?.s ?? on(k);
+const url = i => `https://t.me/${encodeURIComponent(D.channel)}/${+i}`;
+const sur = n => { const w = tr(n).split(' '); return w.length > 1 ? `${w.at(-1)} ${w[0][0]}.` : w[0]; };
+const ini = n => { const w = tr(n).split(' '); return (w[0]?.[0] ?? '') + (w.length > 1 ? w.at(-1)[0] : ''); };
+const pic = p => p.ph ? `<img class="ph" loading="lazy" alt="" src="${esc(p.ph)}">` : `<span class="ph" aria-hidden="true">${esc(ini(p.n))}</span>`;
+const role = (r, l) => r ? tr(r) : D.levels[l] && l !== 'other' ? D.levels[l] : 'Lavozim koʻrsatilmagan';
+for (const p of P) { p.mv = D.moves.filter(m => m.p === p.id).reverse(); p.last = p.ev.reduce((a, e) => e.d > a ? e.d : a, ''); p.orgs = new Set(p.ev.map(e => e.o));
+  p.key = fold([p.n, ...p.alt, ...p.ev.map(e => e.r), ...[...p.orgs].map(on)].join(' ')); }
+
+/* kelgan / ketgan: bir hodisa ichki yoki tashqi ekanini aniqlash */
+const IN = [], OUT = [];
+for (const p of P) { let cur = null, gone = true;
+  for (const e of p.ev) {
+    if (e.k === 'out') { const st = p.ev.some(x => x.t && x.i === e.i && x.o === e.o); if (!st) { OUT.push({p, o: e.o, d: e.d}); gone = true; } if (!e.s) cur = e.o; continue; }
+    if (e.k === 'in' && !e.t && !(cur === e.o && !gone)) IN.push({p, o: e.o, d: e.d});
+    if (e.f && !e.s) { if (cur !== e.f[0]) { cur = e.f[0]; gone = false; } }
+    if (!e.s) { if (e.v && !gone) { const m = p.mv.find(m => m.date === e.d && m.to === e.o); if (m) OUT.push({p, o: m.from, d: m.date}); } cur = e.o; gone = false; }
+  } }
+
+/* ---------- filtr holati ---------- */
+const S = {per: 'all', scope: 'all', org: '', mAll: false, bAll: false, n: 24};
+const inPer = d => S.per === 'all' || (S.per === '12' ? days(d, now) <= 365 : S.per === '90' ? days(d, now) <= 90 : d.startsWith(S.per));
+const years = [...new Set(D.moves.map(m => m.date.slice(0, 4)))].sort().reverse();
+$('period').innerHTML = [['all','Butun davr'],['12','Oxirgi 12 oy'],['90','Oxirgi 90 kun'],...years.map(y => [y, y + '-yil'])].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+const orgOpts = '<option value="">Barchasi</option>' + Object.keys(O).sort((a, b) => on(a).localeCompare(on(b))).map(k => `<option value="${esc(k)}">${esc(on(k))}</option>`).join('');
+$('org').innerHTML = $('org2').innerHTML = orgOpts;
+$('lvl').innerHTML = '<option value="">Barchasi</option>' + Object.entries(D.levels).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+const bank = k => O[k]?.t === 'bank';
+const base = () => D.moves.filter(m => inPer(m.date) && (S.scope === 'all' || bank(m.from) && bank(m.to)));
+const shown = () => base().filter(m => !S.org || m.from === S.org || m.to === S.org);
+
+/* ---------- maslahat oynasi ---------- */
+const tip = $('tip');
+const showTip = (html, x, y) => { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 14)) + 'px'; tip.style.top = (y + r.height + 24 > innerHeight ? y - r.height - 12 : y + 16) + 'px'; };
+const hideTip = () => tip.hidden = true;
+const gapTxt = m => m.direct ? 'Bitta eʼlonda' : m.gap === null ? 'Nomaʼlum' : m.gap === 0 ? 'Shu kuni' : m.gap + ' kun';
+
+/* ---------- oqim diagrammasi ---------- */
+const svg = $('flow');
+function flow() {
+  const M = base(), W = svg.clientWidth; if (!W) return;
+  const nar = W < 720, lw = nar ? Math.min(128, W * .32) : 176, bw = nar ? 6 : 8, rh = nar ? 11 : 16, pit = rh + 3, ng = nar ? 12 : 11, x0 = lw + 8, x1 = W - lw - 8;
+  const side = k => { const g = {}; M.forEach(m => (g[m[k]] ??= []).push(m)); return g; };
+  const L = side('from'), R = side('to');
+  let lo = Object.keys(L).sort((a, b) => L[b].length - L[a].length), ro = Object.keys(R);
+  const mean = (g, k, other) => key => g[key].reduce((s, m) => s + other.indexOf(m[k]), 0) / g[key].length;
+  for (let i = 0; i < 12; i++) { const f = mean(R, 'from', lo); ro.sort((a, b) => f(a) - f(b)); const h = mean(L, 'to', ro); lo.sort((a, b) => h(a) - h(b)); }
+  const hgt = (g, o) => o.reduce((s, k) => s + g[k].length * pit + ng, 0), H = Math.max(hgt(L, lo), hgt(R, ro), 60);
+  const place = (g, o) => { const add = o.length ? (H - hgt(g, o)) / o.length : 0, y = {}; let t = add / 2; o.forEach(k => { y[k] = t; t += g[k].length * pit + ng + add; }); return y; };
+  const ly = place(L, lo), ry = place(R, ro);
+  lo.forEach(k => L[k].sort((a, b) => ry[a.to] - ry[b.to]).forEach((m, i) => m.y0 = ly[k] + i * pit + rh / 2));
+  ro.forEach(k => R[k].sort((a, b) => ly[a.from] - ly[b.from]).forEach((m, i) => m.y1 = ry[k] + i * pit + rh / 2));
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+  const node = (g, y, x, tx, anc) => k => { const h = g[k].length * pit - 3, n = nar && os(k).length > 15 ? os(k).slice(0, 13).trim() + '…' : os(k); return `<rect x="${x}" y="${y[k]}" width="${bw}" height="${h}" fill="#fff"/><text class="org" data-o="${esc(k)}" x="${tx}" y="${y[k] + h / 2 + 5}" text-anchor="${anc}">${esc(n)}<title>${esc(on(k))}</title></text>`; };
+  const c = (x1 - x0) * .5;
+  svg.innerHTML = (M.length ? '' : `<text x="0" y="24">Bu davrda oʻtish qayd etilmagan.</text>`) + M.map(m => { const p = P[m.p], sel = S.org && (m.from === S.org || m.to === S.org);
+    return `<g class="r${p.mv.length > 1 ? ' x2' : ''}${sel ? ' on' : ''}" data-m="${D.moves.indexOf(m)}" tabindex="0" role="button" aria-label="${esc(tr(p.n) + ': ' + on(m.from) + ' dan ' + on(m.to) + ' ga, ' + dt(m.date))}"><path stroke-width="${rh}" d="M${x0 + bw} ${m.y0}C${x0 + c} ${m.y0} ${x1 - c} ${m.y1} ${x1 - bw} ${m.y1}"/>${nar ? '' : `<text x="${x0 + bw + 8}" y="${m.y0 + 4.5}">${esc(sur(p.n))}</text>`}</g>`; }).join('')
+    + lo.map(node(L, ly, x0, x0 - 8, 'end')).join('') + ro.map(node(R, ry, x1 - bw, x1 + 8, 'start')).join('');
+  svg.classList.toggle('f', !!S.org && M.length > 0);
+}
+const mvTip = m => `<b>${esc(tr(P[m.p].n))}</b>${esc(on(m.from))}: ${esc(role(m.fromRole, m.fromLevel))}<br>→ ${esc(on(m.to))}: ${esc(role(m.toRole, m.toLevel))}<br>${dt(m.date)}${m.gap > 0 ? ` · tanaffus ${m.gap} kun` : ''}`;
+svg.addEventListener('pointermove', e => { const g = e.target.closest('.r'); svg.querySelectorAll('.r.h').forEach(x => x !== g && x.classList.remove('h', S.org ? 'h' : 'on'));
+  if (!g) return hideTip(); if (!g.classList.contains('on')) g.classList.add('on', 'h'); showTip(mvTip(D.moves[g.dataset.m]), e.clientX, e.clientY); });
+svg.addEventListener('pointerleave', () => { hideTip(); svg.querySelectorAll('.r.h').forEach(x => x.classList.remove('on', 'h')); });
+svg.addEventListener('click', e => { const o = e.target.closest('.org'), g = e.target.closest('.r'); if (o) setOrg(S.org === o.dataset.o ? '' : o.dataset.o); else if (g) card(D.moves[g.dataset.m].p); });
+svg.addEventListener('keydown', e => { const g = e.target.closest('.r'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); card(D.moves[g.dataset.m].p); } });
+
+/* ---------- sarlavha va ko'rsatkichlar ---------- */
+function head() {
+  const M = shown(), n = new Set(M.map(m => m.p)).size, inn = IN.filter(e => inPer(e.d) && (!S.org || e.o === S.org)), out = OUT.filter(e => inPer(e.d) && (!S.org || e.o === S.org));
+  const net = {}; base().forEach(m => { net[m.to] = (net[m.to] || 0) + 1; }); const mx = Math.max(0, ...Object.values(net)), top = Object.keys(net).filter(k => net[k] === mx);
+  $('title').textContent = S.org ? `${on(S.org)}: ${M.filter(m => m.to === S.org).length} kishi oʻtib keldi, ${M.filter(m => m.from === S.org).length} kishi oʻtib ketdi` : `${n} rahbar bir tashkilotdan boshqasiga oʻtdi`;
+  $('lead').textContent = S.org ? `Faqat avvalgi va yangi ish joyi maʼlum boʻlgan oʻtishlar sanalgan.`
+    : (mx > 1 ? `Eng koʻp kadr oʻtgan joy: ${top.map(on).join(', ')} (${mx} tadan). ` : '') + `${dt(D.first)} – ${dt(D.last)} oraligʻidagi ${D.count} ta kanal eʼloni asosida.`;
+  const g = M.filter(m => m.gap !== null).map(m => m.gap).sort((a, b) => a - b), med = g.length ? (g[(g.length - 1) >> 1] + g[g.length >> 1]) / 2 : null;
+  $('figs').innerHTML = [[inn.length, 'tayinlov, maʼlum ichki koʻtarilishlarsiz'], [out.length, 'lavozimdan ketish'], [M.length, 'tashkilotlararo oʻtish'], [med === null ? '–' : Math.round(med) + ' kun', `ketish va yangi ish orasidagi mediana tanaffus (sanasi maʼlum ${g.length} ta holat)`]].map(([a, b]) => `<div><b class="num">${a}</b><span>${b}</span></div>`).join('');
+  $('k2').hidden = !base().some(m => P[m.p].mv.length > 1); $('reset').hidden = S.per === 'all' && S.scope === 'all' && !S.org;
+}
+
+/* ---------- o'tishlar jadvali ---------- */
+function moves() {
+  const M = shown(), cut = S.mAll ? M : M.slice(0, 8);
+  $('mrows').innerHTML = cut.map(m => `<tr><td>${dt(m.date)}</td><td><button class="lnk" type="button" data-p="${m.p}">${esc(tr(P[m.p].n))}</button></td><td data-l="Qayerdan:"><b>${esc(on(m.from))}</b><small>${esc(role(m.fromRole, m.fromLevel))}</small></td><td data-l="Qayerga:"><b>${esc(on(m.to))}</b><small>${esc(role(m.toRole, m.toLevel))}</small></td><td data-l="Tanaffus:">${gapTxt(m)}</td></tr>`).join('') || '<tr><td colspan="5">Tanlangan filtr boʻyicha oʻtish topilmadi.</td></tr>';
+  $('mmore').hidden = M.length <= 8; $('mmore').textContent = S.mAll ? 'Qisqartirish' : `Barcha ${M.length} ta oʻtishni koʻrsatish`;
+}
+
+/* ---------- balans ---------- */
+function balance() {
+  const b = {}; const add = (k, a) => e => { if (inPer(e.d) && (S.scope === 'all' || bank(e.o))) (b[e.o] ??= {i: 0, o: 0})[a]++; };
+  IN.forEach(add(0, 'i')); OUT.forEach(add(0, 'o'));
+  let ks = Object.keys(b).sort((x, y) => b[y].i + b[y].o - b[x].i - b[x].o || on(x).localeCompare(on(y))); const all = ks.length, mx = Math.max(1, ...ks.map(k => Math.max(b[k].i, b[k].o)));
+  if (!S.bAll) ks = ks.slice(0, 16);
+  if (S.org && b[S.org] && !ks.includes(S.org)) ks.push(S.org);
+  const w = n => `calc((100% - 30px)*${n / mx})`;
+  $('bal').innerHTML = ks.map(k => `<button class="bal" type="button" data-o="${esc(k)}" aria-pressed="${S.org === k}" aria-label="${esc(on(k))}: ketgan ${b[k].o}, tayinlangan ${b[k].i}"><span style="font-size:15px">${esc(os(k))}</span><span>${b[k].o || ''}<i class="o" style="width:${w(b[k].o)}"></i></span><span><i class="i" style="width:${w(b[k].i)}"></i>${b[k].i || ''}</span></button>`).join('');
+  $('bmore').hidden = all <= 16; $('bmore').textContent = S.bAll ? 'Qisqartirish' : `Barcha ${all} ta tashkilot`;
+}
+
+/* ---------- oylar ---------- */
+const mon = $('mon');
+function months() {
+  const W = mon.clientWidth; if (!W) return; const H = 230, ks = []; let [y, m] = D.first.split('-').map(Number); const end = now.slice(0, 7);
+  for (;;) { const k = `${y}-${String(m).padStart(2, '0')}`; ks.push(k); if (k >= end) break; if (++m > 12) { m = 1; y++; } }
+  const cnt = A => ks.map(k => A.filter(e => e.d.startsWith(k) && (!S.org || e.o === S.org)).length), a = cnt(IN), o = cnt(OUT);
+  const ma = Math.max(1, ...a), mo = Math.max(1, ...o), top = 18, bot = 40, u = (H - top - bot - 2) / (ma + mo), z = top + ma * u, bwid = W / ks.length, w = Math.min(24, bwid - 3);
+  const col = (x, h, up) => { if (!h) return ''; const r = Math.min(4, h, w / 2), y0 = up ? z - 1 : z + 1, s = up ? -1 : 1; return `M${x} ${y0}v${s * (h - r)}q0 ${s * r} ${r} ${s * r}h${w - 2 * r}q${r} 0 ${r} ${-s * r}v${-s * (h - r)}z`; };
+  const pk = a.indexOf(Math.max(...a)), po = o.indexOf(Math.max(...o)), step = W < 420 ? 4 : 3;
+  mon.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  mon.innerHTML = `<line x1="0" x2="${W}" y1="${z}" y2="${z}" stroke="var(--rule)"/>` + ks.map((k, i) => { const x = i * bwid + (bwid - w) / 2;
+    return `<g data-t="${esc(`<b>${MON[+k.slice(5) - 1]} ${k.slice(0, 4)}</b>Tayinlangan: ${a[i]}<br>Ketgan: ${o[i]}`)}"><rect x="${i * bwid}" y="0" width="${bwid}" height="${H}" fill="transparent"/><path fill="var(--in)" d="${col(x, a[i] * u, 1)}"/><path fill="var(--out)" d="${col(x, o[i] * u, 0)}"/></g>`
+      + (i % step === 0 ? `<text x="${x + w / 2}" y="${H - 4}" text-anchor="${i ? i > ks.length - 2 ? 'end' : 'middle' : 'start'}" dx="${i ? i > ks.length - 2 ? w / 2 : 0 : -w / 2}">${MON[+k.slice(5) - 1]}${k.endsWith('-01') || i === 0 ? ` ${k.slice(2, 4)}` : ''}</text>` : '')
+      + (i === pk && a[i] ? `<text x="${x + w / 2}" y="${z - a[i] * u - 6}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${a[i]}</text>` : '') + (i === po && o[i] && o[i] * u > 0 ? `<text x="${x + w / 2}" y="${z + o[i] * u + 14}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${o[i]}</text>` : ''); }).join('');
+  $('monsub').textContent = `${S.org ? on(S.org) + '. ' : ''}Butun davr. Yuqoriga tayinlanganlar, pastga ketganlar.`;
+}
+mon.addEventListener('pointermove', e => { const g = e.target.closest('g'); g ? showTip(g.dataset.t, e.clientX, e.clientY) : hideTip(); }); mon.addEventListener('pointerleave', hideTip);
+
+function last() {
+  const A = P.flatMap(p => p.ev.filter(e => e.k !== 'bday' && !e.t && (!S.org || e.o === S.org)).map(e => ({p, e}))).sort((a, b) => b.e.i - a.e.i).slice(0, 6);
+  $('last').innerHTML = A.map(({p, e}) => `<li><time datetime="${e.d}">${dt(e.d)}</time><div><button class="lnk" type="button" data-p="${p.id}">${esc(tr(p.n))}</button><span class="sm">${esc(on(e.o))}, ${esc(role(e.r, e.l))}: ${e.k === 'out' ? 'ketdi' : 'tayinlandi'}</span></div></li>`).join('');
+}
+
+/* ---------- tug'ilgan kunlar ---------- */
+const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Tashkent'}).format(new Date());   // Toshkent sanasi
+const nextBd = p => { const y = +today.slice(0, 4); return `${p.bd < today.slice(5) ? y + 1 : y}-${p.bd}`; };
+const soon = p => days(today, nextBd(p)) <= 30;
+let bm = 'n';
+function bdays() {
+  const A = P.filter(p => p.bd && p.by && (!S.org || p.cur?.org === S.org)), of = m => A.filter(p => m === 'n' ? soon(p) : +p.bd.slice(0, 2) === m);
+  $('bdsub').textContent = `${S.org ? on(S.org) + ': k' : 'K'}anal tabriklagan ${A.length} kishi. Ish joyi soʻnggi eʼlonga koʻra koʻrsatilgan.`;
+  $('mons').innerHTML = ['n', ...MON.map((_, i) => i + 1)].map(m => `<button type="button" data-m="${m}" aria-pressed="${bm === m}">${m === 'n' ? 'Yaqin 30 kun' : MON[m - 1]} <small>${of(m).length}</small></button>`).join('');
+  const L = of(bm).sort((a, b) => bm === 'n' ? nextBd(a).localeCompare(nextBd(b)) : a.bd.localeCompare(b.bd));
+  $('bd').innerHTML = L.map(p => { const nx = nextBd(p), left = days(today, nx), age = +nx.slice(0, 4) - p.by, c = p.cur;
+    const when = left === 0 ? `Bugun ${age} yoshga toʻldi` : `${age} yoshga toʻladi${left === 1 ? ', ertaga' : left <= 30 ? `, ${left} kundan keyin` : ''}`;
+    return `<li${left === 0 ? ' class="now"' : ''}><time datetime="${nx}"><b class="num">${+p.bd.slice(3)}</b>${MON[p.bd.slice(0, 2) - 1]}</time><div><button class="lnk" type="button" data-p="${p.id}">${esc(tr(p.n))}</button><span class="age">${when}</span>${c ? `<span class="sm">${esc(on(c.org))}, ${esc(role(c.role, c.level))}${c.left ? ` (${dt(c.left)} ketgan)` : ''}</span>` : ''}</div></li>`; }).join('')
+    || `<li style="display:block">${bm === 'n' ? 'Yaqin 30 kunda' : 'Bu oyda'} tugʻilgan kun qayd etilmagan.</li>`;
+}
+$('mons').onclick = e => { const b = e.target.closest('button'); if (!b) return; bm = b.dataset.m === 'n' ? 'n' : +b.dataset.m; bdays(); $('mons').querySelector('[aria-pressed=true]').focus(); };
+
+/* ---------- kartochkalar ---------- */
+const isLeft = p => !!p.cur?.left;
+const status = p => { const c = p.cur; return !c ? ['n', 'Holati nomaʼlum'] : c.left ? ['q', `${dt(c.left)} ketgan, yangi joyi eʼlon qilinmagan`] : c.succ ? ['n', `${dt(c.succ.date)} bu lavozimga ${sur(P[c.succ.p].n)} tayinlangan`] : ['', `${dt(c.date)} holatiga`]; };
+const path = p => { const a = []; p.mv.forEach(m => { if (a.at(-1) !== m.from) a.push(m.from); a.push(m.to); }); return a; };
+function people() {
+  const q = fold($('q').value.trim()).split(/\s+/).filter(Boolean), st = $('stf').value, lv = $('lvl').value, so = $('sort').value;
+  const A = P.filter(p => q.every(w => p.key.includes(w)) && (!S.org || p.orgs.has(S.org) || p.mv.some(m => m.from === S.org)) && (!lv || p.cur?.level === lv)
+    && (!st || (st === 'moved' ? p.mv.length : st === 'left' ? isLeft(p) : days(p.last, now) <= 90)));
+  A.sort((a, b) => so === 'n' ? tr(a.n.split(' ').at(-1)).localeCompare(tr(b.n.split(' ').at(-1))) : so === 'm' ? b.mv.length - a.mv.length || (b.last > a.last ? 1 : -1) : b.last === a.last ? b.id - a.id : b.last > a.last ? 1 : -1);
+  $('cnt').textContent = `${A.length} ta shaxs`;
+  $('cards').innerHTML = A.slice(0, S.n).map(p => { const [c, t] = status(p), w = path(p);
+    return `<button class="card" type="button" data-p="${p.id}">${pic(p)}<b>${esc(tr(p.n))}</b><span class="role">${p.cur ? `${esc(on(p.cur.org))}<span class="sm">${esc(role(p.cur.role, p.cur.level))}${p.cur.acting ? ' (v.b.)' : ''}</span>` : ''}</span>${w.length ? `<span class="path">${w.map(k => esc(os(k))).join(' <em>→</em> ')}</span>` : ''}<span class="st ${c}">${esc(t)}</span></button>`; }).join('') || '<p>Hech kim topilmadi. Qidiruv yoki filtrni oʻzgartirib koʻring.</p>';
+  $('cmore').hidden = A.length <= S.n; $('cmore').textContent = `Yana koʻrsatish (${A.length - S.n} ta qoldi)`;
+}
+const dlg = $('dlg');
+function card(id) {
+  const p = P[id]; if (!p) return; const [c, t] = status(p), age = p.by ? +today.slice(0, 4) - p.by - (today.slice(5) < p.bd ? 1 : 0) : null;
+  dlg.innerHTML = `<header>${pic(p)}<div><h2 id="dn">${esc(tr(p.n))}</h2><p>${p.cur ? `${esc(role(p.cur.role, p.cur.level))}${p.cur.acting ? ' (v.b.)' : ''}, ${esc(on(p.cur.org))}` : ''}</p></div><button id="dx" type="button" aria-label="Yopish">✕</button></header>
+  <div class="in"><dl><div><dt>Holati</dt><dd><span class="st ${c}" style="color:inherit">${esc(t)}</span></dd></div>${age ? `<div><dt>Yoshi</dt><dd>${age}</dd></div>` : ''}<div><dt>Tashkilotlararo oʻtish</dt><dd>${p.mv.length || 'Qayd etilmagan'}</dd></div><div><dt>Eʼlonlar</dt><dd>${new Set(p.ev.map(e => e.i)).size} ta</dd></div>${p.alt.length ? `<div><dt>Eʼlonlardagi boshqa yozilishi</dt><dd>${p.alt.map(a => esc(tr(a))).join(', ')}</dd></div>` : ''}</dl>
+  <h3>Tegishli postlar</h3><ul id="tl">${[...p.ev].reverse().map(e => `<li class="${e.k}-"><time datetime="${e.d}">${dt(e.d)}</time> · ${{in: e.t ? 'Faoliyatini davom ettiradi' : e.v ? 'Yangi tashkilotga oʻtdi' : 'Tayinlandi / saylandi', out: 'Lavozimdan ketdi', bday: `Tugʻilgan kun eʼloni (${e.y} yosh)`}[e.k]}<br><b>${esc(on(e.o))}</b>, ${esc(role(e.r, e.l))}${e.a ? ' (v.b.)' : ''}${e.f && e.f[0] !== e.o ? `<span class="sm">${e.s ? 'Asosiy ish joyi' : 'Avvalgi joyi'}: ${esc(on(e.f[0]))}, ${esc(role(e.f[1]))}</span>` : ''}${e.m ? '<span class="sm">Markaziy bank kelishuvidan soʻng kuchga kiradi</span>' : ''}<q>${esc(D.posts[e.i] ?? '')} <a href="${url(e.i)}" target="_blank" rel="noopener">Post №${e.i}</a></q></li>`).join('')}</ul></div>`;
+  hideTip(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('dx').onclick = () => dlg.close();
+  try { history.replaceState(null, '', '#p-' + id); } catch {}
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { try { history.replaceState(null, '', location.pathname + location.search); } catch {} });
+
+/* ---------- boshqaruv ---------- */
+function draw() { head(); flow(); moves(); balance(); months(); last(); bdays(); people(); }
+function setOrg(k) { S.org = k; $('org').value = $('org2').value = k; S.n = 24; draw(); }
+$('period').onchange = e => { S.per = e.target.value; draw(); }; $('scope').onchange = e => { S.scope = e.target.value; draw(); };
+$('org').onchange = $('org2').onchange = e => setOrg(e.target.value);
+$('reset').onclick = () => { S.per = S.scope = 'all'; $('period').value = $('scope').value = 'all'; setOrg(''); };
+$('mmore').onclick = () => { S.mAll = !S.mAll; moves(); }; $('bmore').onclick = () => { S.bAll = !S.bAll; balance(); }; $('cmore').onclick = () => { S.n += 24; people(); };
+$('q').oninput = $('stf').onchange = $('lvl').onchange = $('sort').onchange = () => { S.n = 24; people(); };
+document.addEventListener('click', e => { const p = e.target.closest('[data-p]'), b = e.target.closest('.bal'); if (p) card(+p.dataset.p); else if (b) setOrg(S.org === b.dataset.o ? '' : b.dataset.o); });
+const lab = () => { $('script').textContent = cyr ? 'Lotin' : 'Кирилл'; };
+$('script').onclick = () => { cyr = !cyr; try { localStorage.setItem('yozuv', cyr ? 'k' : 'l'); } catch {} lab(); draw(); };
+$('upd').textContent = `Yangilangan: ${dt(now)}, ${D.updated.slice(11)}`;
+$('foot').innerHTML = `Manba: <a style="color:var(--lime)" href="https://t.me/${esc(D.channel)}" target="_blank" rel="noopener">@${esc(D.channel)}</a> ochiq kanali. Maʼlumot avtomatik oʻqiladi va kanal eʼlon qilmagan oʻzgarishlarni koʻrsatmaydi. Lotin yozuvidagi ismlar kirilldan avtomatik oʻgirilgan.${D.review ? ` Qoʻlda tekshirilishi kerak boʻlgan eʼlonlar: ${D.review}.` : ''}`;
+lab(); draw();
+const ro = new ResizeObserver(() => { flow(); months(); }); ro.observe(svg); ro.observe(mon);
+const go = () => { const m = /^#p-(\d+)$/.exec(location.hash); if (m) card(+m[1]); }; addEventListener('hashchange', go); go();
+}}
+</script>
+</body>
+</html>
