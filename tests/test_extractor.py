@@ -59,6 +59,22 @@ class Extractor(unittest.TestCase):
         for a, b in [("Бахтиёржон Самадович Жўраев", "Бахтиёржон Тўймуратович Жўраев"), ("Бахтиёр Мураджанович Алимов", "Баходир Мураджанович Алимов"), ("Мадина Авазбек қизи Юсупова", "Мадина Абдуварисовна Юсупова")]:
             self.assertFalse(X.same_person(a, b), (a, b))
 
+    def test_canonical_prefers_uzbek_spelling(self):
+        ev = lambda *n: [{"name": x} for x in n]  # noqa: E731
+        for names, want in [(("Зохиджон Закиржанович Зуннунов", "Зоҳиджон Зокиржонович Зуннунов"), "Зоҳиджон Зокиржонович Зуннунов"),
+                            (("Баходир Алимович Мирзаев", "Баҳодир Алимович Мирзаев", "Баходир Алимович Мирзаев"), "Баҳодир Алимович Мирзаев"),
+                            (("Бахтиёржон Самадович Джураев", "Бахтиёржон Самадович Жўраев"), "Бахтиёржон Самадович Жўраев"),
+                            (("Максим Быков", "Максим Валерьевич Быков"), "Максим Валерьевич Быков")]:
+            self.assertEqual(X.canonical(list(dict.fromkeys(names)), ev(*names)), want)
+
+    def test_foreign_name_in_brackets(self):
+        r = X.run(POSTS)
+        p = person(r, "Ющак")
+        self.assertEqual(X.latin_original(p["events"], {x["id"]: X.clean(x["text"]) for x in POSTS if x["text"]}), "Rafal Juszczak")
+
+    def test_role_typos(self):
+        self.assertEqual(X.role_text(" Маълумотларни бошкариш буйича бош директор лавозимига")[0], "Маълумотларни бошқариш бўйича бош директор")
+
     def test_career(self):
         r = X.run(POSTS)
         m = [x for x in person(r, "Алимович Мирзаев")["moves"] if x["date"] < "2027"]

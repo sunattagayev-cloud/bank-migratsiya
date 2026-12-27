@@ -138,10 +138,14 @@ def same_person(a, b, linked=False):
 
 
 # ---------------------------------------------------------------- lavozim
+TYPOS = [(r"\bТаввакалчилик", "Таваккалчилик"), (r"\bтаввакалчилик", "таваккалчилик"), (r"\bбошкариш", "бошқариш"), (r"\bбуйича\b", "бўйича"),
+         (r"\bтармоги\b", "тармоғи"), (r"\bраҳбати\b", "раҳбари"), (r"\bКузатув кенгаш аъзоси", "Кузатув кенгаши аъзоси")]   # e'londagi imlo xatolari
+
+
 def role_text(seg):
     """Tashkilotdan keyingi bo'lakdan lavozim nomini ajratadi. (lavozim, vaqtincha)"""
     seg = re.sub(rf"{ORG}\s*|\"", "", seg)
-    seg = re.sub(r"^'?нинг\s|(?<=аъзоси) этиб(?=,)", "", seg)
+    seg = re.sub(r"^\s*'?нинг\s|(?<=аъзоси) этиб(?=,)", "", seg)
     acting = bool(re.search(r"в\.в\.б\.|в\.б\.|вазифасини (?:вақтинча )?бажарувчи|вақтинча бажаради", seg))
     seg = re.sub(r"\((?!COO|CFO|СFO|CAO|САО|Chief)[^)]*\)", "", seg)
     seg = re.sub(r"\((?:САО|CAO|СFO|CFO|COO|Chief)[^)]*\)", lambda m: m[0].translate(str.maketrans("САО", "CAO")), seg)
@@ -155,8 +159,10 @@ def role_text(seg):
     seg = re.sub(r"^(?:\s*(?:ҳамда|ва|у|бугун|йилдан|\d{4} йилдан|АТ|да)(?=\s|$))+", "", seg, flags=re.I)
     seg = re.sub(r"\s+", " ", seg).strip(' ,.–—-"')
     seg = seg[:1].upper() + seg[1:]
-    for a, b in ((r"^Бошқаруви ", "Бошқарув "), (r"^Раиси ", "Раис "), (r"^Раисининг ", "Раиснинг "), (r"^Раиси$", "Раис"),
+    for a, b in ((r"^Бошқаруви ", "Бошқарув "), (r"^Раиси ", "Раис "), (r"^Раисининг ", "Раиснинг "), (r"^Директорининг ", "Директорнинг "), (r"^Раиси$", "Раис"),
                  (r"^Бош (бухгалтер|директор)и\b", r"Бош \1"), (r"^(Ижрочи директор|Бошқарувчи директор|Директор)и$", r"\1")):
+        seg = re.sub(a, b, seg)
+    for a, b in TYPOS:
         seg = re.sub(a, b, seg)
     return seg, acting
 
@@ -175,7 +181,7 @@ def level(role):
         return "head"
     if re.search(r"биринчи ўринбосар", r):
         return "first"
-    if re.search(r"(?:раис\w*|директорининг|вазир)\b.*ўринбосари", r):
+    if re.search(r"(?:раис\w*|директори?нинг|вазир)\b.*ўринбосари", r):
         return "deputy"
     if re.search(r"^(?:бошқаруви? )?раиси?$|^(?:бош |ижрочи )?директори?$", r):
         return "chair"
@@ -301,10 +307,39 @@ def link_persons(events, posts, overrides):
     return persons
 
 
+LOOSE = str.maketrans("ҳқғў", "хкгу")
+
+
 def canonical(names, events):
-    full = [n for n in names if len(n.split()) >= 3] or names
-    count = {n: (sum(e["name"] == n for e in events), -i) for i, n in enumerate(names)}
-    return max(full, key=lambda n: count[n])
+    """Kanal bir ismni turlicha yozgan bo'lsa, to'g'ri variantni qismma-qism tanlaydi.
+
+    Ko'p uchragani, teng bo'lsa oxirgisi olinadi. Farq faqat х/ҳ, к/қ, г/ғ, у/ў, дж/ж da bo'lsa, o'zbekcha harflisi:
+    Зохиджон / Зоҳиджон -> Зоҳиджон,  Джураев / Жўраев -> Жўраев.
+    """
+    parts = {n: (n.split()[0], " ".join(n.split()[1:-1]), n.split()[-1]) for n in names}
+    out = []
+    for i in range(3):
+        groups = {}
+        for k, e in enumerate(events):                          # hodisalar sana bo'yicha tartiblangan
+            w = parts[e["name"]][i]
+            if w:
+                g = groups.setdefault(w.lower().replace("дж", "ж").translate(LOOSE), {"n": 0, "last": 0, "w": []})
+                g["n"] += 1
+                g["last"] = k
+                g["w"].append(w)
+        if groups:
+            g = max(groups.values(), key=lambda g: (g["n"], g["last"]))
+            out.append(max(g["w"], key=lambda w: (len(re.findall("[ҳқғў]", w.lower())), "дж" not in w.lower())))
+    return " ".join(out)
+
+
+def latin_original(events, texts):
+    """Xorijiy shaxslar uchun kanal qavsda bergan asl yozuv: Рафал Ющак (Rafal Juszczak)."""
+    for e in reversed(events):
+        m = re.search(re.escape(e["name"].split()[-1]) + r"\s*\(([A-ZÀ-Ž][\w'.-]*(?: [A-ZÀ-Ž][\w'.-]*)+)\)", texts.get(e["post"], ""))
+        if m and not re.search("[а-яё]", m[1], re.I):
+            return m[1]
+    return None
 
 
 # ---------------------------------------------------------------- o'tishlar

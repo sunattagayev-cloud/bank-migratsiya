@@ -24,7 +24,9 @@ def fix_path(p):
 
 
 def build(posts, log=print):
-    r = P.run(posts, load(ROOT / "overrides.json", {}))
+    over = load(ROOT / "overrides.json", {})
+    r = P.run(posts, over)
+    texts = {p["id"]: P.clean(p["text"]) for p in posts if p.get("text")}
     by_id = {p["id"]: p for p in posts}
     persons, moves = [], []
     for p in r["persons"]:
@@ -42,7 +44,7 @@ def build(posts, log=print):
             if img and (ROOT / "site" / img).exists():
                 photo = img                                     # eng so'nggi rasm
         name = P.canonical(p["names"], p["events"])
-        persons.append({"id": p["i"], "n": name, "alt": [n for n in p["names"] if n != name], "by": p["birth"], "bd": p["bday"],
+        persons.append({"id": p["i"], "n": name, "l": over.get("latin", {}).get(name) or P.latin_original(p["events"], texts), "alt": [n for n in p["names"] if n != name], "by": p["birth"], "bd": p["bday"],
                         "ph": photo, "cur": p["cur"], "ev": ev})
         moves += [{"p": p["i"], **m} for m in p["moves"]]
     moves.sort(key=lambda m: m["date"], reverse=True)
@@ -56,7 +58,7 @@ def build(posts, log=print):
         "levels": {k: v[1] for k, v in P.LEVELS.items()},
         "orgs": {k: {"n": v["name"], "s": v.get("short", v["name"]), "t": v["type"]} for k, v in r["orgs"].items() if k in used},
         "persons": persons, "moves": moves, "review": len(r["review"]),
-        "posts": {p["id"]: P.clean(p["text"]) for p in posts if p.get("text")},
+        "posts": texts,
     }
     d = ROOT / "data"
     dump(d / "events.json", r["events"], indent=1)

@@ -163,17 +163,21 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 if (!D) $('title').textContent = 'Maʼlumot topilmadi. Avval python run.py buyrugʻini ishga tushiring.';
 else {
 /* ---------- yozuv: kirill -> lotin ---------- */
-const T = {а:'a',б:'b',в:'v',г:'g',д:'d',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'ʼ',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ё:'yo',ў:'oʻ',қ:'q',ғ:'gʻ',ҳ:'h'};
-const lat = s => String(s ?? '').replace(/Дж/g, 'Ж').replace(/(?<![аеёиоуўэюя](?=джон(?![а-яёўқғҳ])))дж/g, 'ж').replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, (c, i, all) => {
+const T = {а:'a',б:'b',в:'v',г:'g',д:'d',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'ʼ',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ё:'yo',ў:'oʻ',қ:'q',ғ:'gʻ',ҳ:'h'};
+// "дж" ikki xil o'qiladi: Зоҳид+джон = Zohidjon (d saqlanadi), Джураев = Jurayev (bitta "j")
+const dj = s => s.replace(/дж/gi, (m, i, all) => /^[оа]н/i.test(all.slice(i + 2)) && /[аеёиоуў]$/i.test(all.slice(0, i))
+  && !/(?:^|[^а-яёўқғҳ])(?:али|вали|ғани|мирза|бобо|баба|ота|ата|она|ана|хўжа|ходжа|мулла)$/i.test(all.slice(0, i)) ? m : m[0] === 'Д' ? 'Ж' : 'ж');
+const lat = s => dj(String(s ?? '')).replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, (c, i, all) => {
   const l = c.toLowerCase(), up = c !== l, p = (all[i-1] || ' ').toLowerCase();
-  let o = l === 'е' ? (/[аеёиоуўэюяъь]/.test(p) || !/[а-яёўқғҳ]/.test(p) ? 'ye' : 'e') : l === 'ъ' && /е/i.test(all[i+1] || '') ? '' : T[l];
+  let o = l === 'е' ? (/[аеёиоуўэюяъь]/.test(p) || !/[а-яёўқғҳ]/.test(p) ? 'ye' : 'e') : l === 'ъ' && /[еёюя]/i.test(all[i+1] || '') ? '' : l === 'ц' && /[бвгджзклмнпрстфхчшғқҳ]/.test(p) && /и/i.test(all[i+1] || '') ? 's' : T[l];
   if (!up) return o;
   const next = all[i+1] || '';
   return next && next === next.toUpperCase() && next !== next.toLowerCase() ? o.toUpperCase() : o.charAt(0).toUpperCase() + o.slice(1);
 });
 let cyr = false; try { cyr = localStorage.getItem('yozuv') === 'k'; } catch {}
 const tr = s => cyr ? String(s ?? '') : lat(s);
-const fold = s => lat(s).toLowerCase().replace(/[ʻʼ'`’‘"]/g, '').replace(/x/g, 'h').replace(/q/g, 'k').replace(/dj/g, 'j');
+const nm = p => cyr ? p.n : p.l || lat(p.n);                        // p.l: kanal qavsda bergan asl lotincha yozuv
+const fold = s => lat(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ʻʼ'`’‘"]/g, '').replace(/x/g, 'h').replace(/q/g, 'k').replace(/dj/g, 'j');
 
 /* ---------- yordamchilar ---------- */
 const MON = ['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'];
@@ -181,12 +185,12 @@ const dt = s => { const [y, m, d] = s.split('-'); return `${+d}-${MON[m-1]} ${y}
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const now = D.updated.slice(0, 10), P = D.persons, O = D.orgs, on = k => O[k]?.n ?? k, os = k => O[k]?.s ?? on(k);
 const url = i => `https://t.me/${encodeURIComponent(D.channel)}/${+i}`;
-const sur = n => { const w = tr(n).split(' '); return w.length > 1 ? `${w.at(-1)} ${w[0][0]}.` : w[0]; };
-const ini = n => { const w = tr(n).split(' '); return (w[0]?.[0] ?? '') + (w.length > 1 ? w.at(-1)[0] : ''); };
-const pic = p => p.ph ? `<img class="ph" loading="lazy" alt="" src="${esc(p.ph)}">` : `<span class="ph" aria-hidden="true">${esc(ini(p.n))}</span>`;
+const sur = p => { const w = nm(p).split(' '); return w.length > 1 ? `${w.at(-1)} ${w[0][0]}.` : w[0]; };
+const ini = p => { const w = nm(p).split(' '); return (w[0]?.[0] ?? '') + (w.length > 1 ? w.at(-1)[0] : ''); };
+const pic = p => p.ph ? `<img class="ph" loading="lazy" alt="" src="${esc(p.ph)}">` : `<span class="ph" aria-hidden="true">${esc(ini(p))}</span>`;
 const role = (r, l) => r ? tr(r) : D.levels[l] && l !== 'other' ? D.levels[l] : 'Lavozim koʻrsatilmagan';
 for (const p of P) { p.mv = D.moves.filter(m => m.p === p.id).reverse(); p.last = p.ev.reduce((a, e) => e.d > a ? e.d : a, ''); p.orgs = new Set(p.ev.map(e => e.o));
-  p.key = fold([p.n, ...p.alt, ...p.ev.map(e => e.r), ...[...p.orgs].map(on)].join(' ')); }
+  p.key = fold([p.n, p.l, ...p.alt, ...p.ev.map(e => e.r), ...[...p.orgs].map(on)].join(' ')); }
 
 /* kelgan / ketgan: bir hodisa ichki yoki tashqi ekanini aniqlash */
 const IN = [], OUT = [];
@@ -236,11 +240,11 @@ function flow() {
   const node = (g, y, x, tx, anc) => k => { const h = g[k].length * pit - 3, n = nar && os(k).length > 15 ? os(k).slice(0, 13).trim() + '…' : os(k); return `<rect x="${x}" y="${y[k]}" width="${bw}" height="${h}" fill="#fff"/><text class="org" data-o="${esc(k)}" x="${tx}" y="${y[k] + h / 2 + 5}" text-anchor="${anc}">${esc(n)}<title>${esc(on(k))}</title></text>`; };
   const c = (x1 - x0) * .5;
   svg.innerHTML = (M.length ? '' : `<text x="0" y="24">Bu davrda oʻtish qayd etilmagan.</text>`) + M.map(m => { const p = P[m.p], sel = S.org && (m.from === S.org || m.to === S.org);
-    return `<g class="r${p.mv.length > 1 ? ' x2' : ''}${sel ? ' on' : ''}" data-m="${D.moves.indexOf(m)}" tabindex="0" role="button" aria-label="${esc(tr(p.n) + ': ' + on(m.from) + ' dan ' + on(m.to) + ' ga, ' + dt(m.date))}"><path stroke-width="${rh}" d="M${x0 + bw} ${m.y0}C${x0 + c} ${m.y0} ${x1 - c} ${m.y1} ${x1 - bw} ${m.y1}"/>${nar ? '' : `<text x="${x0 + bw + 8}" y="${m.y0 + 4.5}">${esc(sur(p.n))}</text>`}</g>`; }).join('')
+    return `<g class="r${p.mv.length > 1 ? ' x2' : ''}${sel ? ' on' : ''}" data-m="${D.moves.indexOf(m)}" tabindex="0" role="button" aria-label="${esc(nm(p) + ': ' + on(m.from) + ' dan ' + on(m.to) + ' ga, ' + dt(m.date))}"><path stroke-width="${rh}" d="M${x0 + bw} ${m.y0}C${x0 + c} ${m.y0} ${x1 - c} ${m.y1} ${x1 - bw} ${m.y1}"/>${nar ? '' : `<text x="${x0 + bw + 8}" y="${m.y0 + 4.5}">${esc(sur(p))}</text>`}</g>`; }).join('')
     + lo.map(node(L, ly, x0, x0 - 8, 'end')).join('') + ro.map(node(R, ry, x1 - bw, x1 + 8, 'start')).join('');
   svg.classList.toggle('f', !!S.org && M.length > 0);
 }
-const mvTip = m => `<b>${esc(tr(P[m.p].n))}</b>${esc(on(m.from))}: ${esc(role(m.fromRole, m.fromLevel))}<br>→ ${esc(on(m.to))}: ${esc(role(m.toRole, m.toLevel))}<br>${dt(m.date)}${m.gap > 0 ? ` · tanaffus ${m.gap} kun` : ''}`;
+const mvTip = m => `<b>${esc(nm(P[m.p]))}</b>${esc(on(m.from))}: ${esc(role(m.fromRole, m.fromLevel))}<br>→ ${esc(on(m.to))}: ${esc(role(m.toRole, m.toLevel))}<br>${dt(m.date)}${m.gap > 0 ? ` · tanaffus ${m.gap} kun` : ''}`;
 svg.addEventListener('pointermove', e => { const g = e.target.closest('.r'); svg.querySelectorAll('.r.h').forEach(x => x !== g && x.classList.remove('h', S.org ? 'h' : 'on'));
   if (!g) return hideTip(); if (!g.classList.contains('on')) g.classList.add('on', 'h'); showTip(mvTip(D.moves[g.dataset.m]), e.clientX, e.clientY); });
 svg.addEventListener('pointerleave', () => { hideTip(); svg.querySelectorAll('.r.h').forEach(x => x.classList.remove('on', 'h')); });
@@ -262,7 +266,7 @@ function head() {
 /* ---------- o'tishlar jadvali ---------- */
 function moves() {
   const M = shown(), cut = S.mAll ? M : M.slice(0, 8);
-  $('mrows').innerHTML = cut.map(m => `<tr><td>${dt(m.date)}</td><td><button class="lnk" type="button" data-p="${m.p}">${esc(tr(P[m.p].n))}</button></td><td data-l="Qayerdan:"><b>${esc(on(m.from))}</b><small>${esc(role(m.fromRole, m.fromLevel))}</small></td><td data-l="Qayerga:"><b>${esc(on(m.to))}</b><small>${esc(role(m.toRole, m.toLevel))}</small></td><td data-l="Tanaffus:">${gapTxt(m)}</td></tr>`).join('') || '<tr><td colspan="5">Tanlangan filtr boʻyicha oʻtish topilmadi.</td></tr>';
+  $('mrows').innerHTML = cut.map(m => `<tr><td>${dt(m.date)}</td><td><button class="lnk" type="button" data-p="${m.p}">${esc(nm(P[m.p]))}</button></td><td data-l="Qayerdan:"><b>${esc(on(m.from))}</b><small>${esc(role(m.fromRole, m.fromLevel))}</small></td><td data-l="Qayerga:"><b>${esc(on(m.to))}</b><small>${esc(role(m.toRole, m.toLevel))}</small></td><td data-l="Tanaffus:">${gapTxt(m)}</td></tr>`).join('') || '<tr><td colspan="5">Tanlangan filtr boʻyicha oʻtish topilmadi.</td></tr>';
   $('mmore').hidden = M.length <= 8; $('mmore').textContent = S.mAll ? 'Qisqartirish' : `Barcha ${M.length} ta oʻtishni koʻrsatish`;
 }
 
@@ -298,7 +302,7 @@ mon.addEventListener('pointermove', e => { const g = e.target.closest('g'); g ? 
 
 function last() {
   const A = P.flatMap(p => p.ev.filter(e => e.k !== 'bday' && !e.t && (!S.org || e.o === S.org)).map(e => ({p, e}))).sort((a, b) => b.e.i - a.e.i).slice(0, 6);
-  $('last').innerHTML = A.map(({p, e}) => `<li><time datetime="${e.d}">${dt(e.d)}</time><div><button class="lnk" type="button" data-p="${p.id}">${esc(tr(p.n))}</button><span class="sm">${esc(on(e.o))}, ${esc(role(e.r, e.l))}: ${e.k === 'out' ? 'ketdi' : 'tayinlandi'}</span></div></li>`).join('');
+  $('last').innerHTML = A.map(({p, e}) => `<li><time datetime="${e.d}">${dt(e.d)}</time><div><button class="lnk" type="button" data-p="${p.id}">${esc(nm(p))}</button><span class="sm">${esc(on(e.o))}, ${esc(role(e.r, e.l))}: ${e.k === 'out' ? 'ketdi' : 'tayinlandi'}</span></div></li>`).join('');
 }
 
 /* ---------- tug'ilgan kunlar ---------- */
@@ -313,29 +317,29 @@ function bdays() {
   const L = of(bm).sort((a, b) => bm === 'n' ? nextBd(a).localeCompare(nextBd(b)) : a.bd.localeCompare(b.bd));
   $('bd').innerHTML = L.map(p => { const nx = nextBd(p), left = days(today, nx), age = +nx.slice(0, 4) - p.by, c = p.cur;
     const when = left === 0 ? `Bugun ${age} yoshga toʻldi` : `${age} yoshga toʻladi${left === 1 ? ', ertaga' : left <= 30 ? `, ${left} kundan keyin` : ''}`;
-    return `<li${left === 0 ? ' class="now"' : ''}><time datetime="${nx}"><b class="num">${+p.bd.slice(3)}</b>${MON[p.bd.slice(0, 2) - 1]}</time><div><button class="lnk" type="button" data-p="${p.id}">${esc(tr(p.n))}</button><span class="age">${when}</span>${c ? `<span class="sm">${esc(on(c.org))}, ${esc(role(c.role, c.level))}${c.left ? ` (${dt(c.left)} ketgan)` : ''}</span>` : ''}</div></li>`; }).join('')
+    return `<li${left === 0 ? ' class="now"' : ''}><time datetime="${nx}"><b class="num">${+p.bd.slice(3)}</b>${MON[p.bd.slice(0, 2) - 1]}</time><div><button class="lnk" type="button" data-p="${p.id}">${esc(nm(p))}</button><span class="age">${when}</span>${c ? `<span class="sm">${esc(on(c.org))}, ${esc(role(c.role, c.level))}${c.left ? ` (${dt(c.left)} ketgan)` : ''}</span>` : ''}</div></li>`; }).join('')
     || `<li style="display:block">${bm === 'n' ? 'Yaqin 30 kunda' : 'Bu oyda'} tugʻilgan kun qayd etilmagan.</li>`;
 }
 $('mons').onclick = e => { const b = e.target.closest('button'); if (!b) return; bm = b.dataset.m === 'n' ? 'n' : +b.dataset.m; bdays(); $('mons').querySelector('[aria-pressed=true]').focus(); };
 
 /* ---------- kartochkalar ---------- */
 const isLeft = p => !!p.cur?.left;
-const status = p => { const c = p.cur; return !c ? ['n', 'Holati nomaʼlum'] : c.left ? ['q', `${dt(c.left)} ketgan, yangi joyi eʼlon qilinmagan`] : c.succ ? ['n', `${dt(c.succ.date)} bu lavozimga ${sur(P[c.succ.p].n)} tayinlangan`] : ['', `${dt(c.date)} holatiga`]; };
+const status = p => { const c = p.cur; return !c ? ['n', 'Holati nomaʼlum'] : c.left ? ['q', `${dt(c.left)} ketgan, yangi joyi eʼlon qilinmagan`] : c.succ ? ['n', `${dt(c.succ.date)} bu lavozimga ${sur(P[c.succ.p])} tayinlangan`] : ['', `${dt(c.date)} holatiga`]; };
 const path = p => { const a = []; p.mv.forEach(m => { if (a.at(-1) !== m.from) a.push(m.from); a.push(m.to); }); return a; };
 function people() {
   const q = fold($('q').value.trim()).split(/\s+/).filter(Boolean), st = $('stf').value, lv = $('lvl').value, so = $('sort').value;
   const A = P.filter(p => q.every(w => p.key.includes(w)) && (!S.org || p.orgs.has(S.org) || p.mv.some(m => m.from === S.org)) && (!lv || p.cur?.level === lv)
     && (!st || (st === 'moved' ? p.mv.length : st === 'left' ? isLeft(p) : days(p.last, now) <= 90)));
-  A.sort((a, b) => so === 'n' ? tr(a.n.split(' ').at(-1)).localeCompare(tr(b.n.split(' ').at(-1))) : so === 'm' ? b.mv.length - a.mv.length || (b.last > a.last ? 1 : -1) : b.last === a.last ? b.id - a.id : b.last > a.last ? 1 : -1);
+  A.sort((a, b) => so === 'n' ? nm(a).split(' ').at(-1).localeCompare(nm(b).split(' ').at(-1)) : so === 'm' ? b.mv.length - a.mv.length || (b.last > a.last ? 1 : -1) : b.last === a.last ? b.id - a.id : b.last > a.last ? 1 : -1);
   $('cnt').textContent = `${A.length} ta shaxs`;
   $('cards').innerHTML = A.slice(0, S.n).map(p => { const [c, t] = status(p), w = path(p);
-    return `<button class="card" type="button" data-p="${p.id}">${pic(p)}<b>${esc(tr(p.n))}</b><span class="role">${p.cur ? `${esc(on(p.cur.org))}<span class="sm">${esc(role(p.cur.role, p.cur.level))}${p.cur.acting ? ' (v.b.)' : ''}</span>` : ''}</span>${w.length ? `<span class="path">${w.map(k => esc(os(k))).join(' <em>→</em> ')}</span>` : ''}<span class="st ${c}">${esc(t)}</span></button>`; }).join('') || '<p>Hech kim topilmadi. Qidiruv yoki filtrni oʻzgartirib koʻring.</p>';
+    return `<button class="card" type="button" data-p="${p.id}">${pic(p)}<b>${esc(nm(p))}</b><span class="role">${p.cur ? `${esc(on(p.cur.org))}<span class="sm">${esc(role(p.cur.role, p.cur.level))}${p.cur.acting ? ' (v.b.)' : ''}</span>` : ''}</span>${w.length ? `<span class="path">${w.map(k => esc(os(k))).join(' <em>→</em> ')}</span>` : ''}<span class="st ${c}">${esc(t)}</span></button>`; }).join('') || '<p>Hech kim topilmadi. Qidiruv yoki filtrni oʻzgartirib koʻring.</p>';
   $('cmore').hidden = A.length <= S.n; $('cmore').textContent = `Yana koʻrsatish (${A.length - S.n} ta qoldi)`;
 }
 const dlg = $('dlg');
 function card(id) {
   const p = P[id]; if (!p) return; const [c, t] = status(p), age = p.by ? +today.slice(0, 4) - p.by - (today.slice(5) < p.bd ? 1 : 0) : null;
-  dlg.innerHTML = `<header>${pic(p)}<div><h2 id="dn">${esc(tr(p.n))}</h2><p>${p.cur ? `${esc(role(p.cur.role, p.cur.level))}${p.cur.acting ? ' (v.b.)' : ''}, ${esc(on(p.cur.org))}` : ''}</p></div><button id="dx" type="button" aria-label="Yopish">✕</button></header>
+  dlg.innerHTML = `<header>${pic(p)}<div><h2 id="dn">${esc(nm(p))}</h2><p>${p.cur ? `${esc(role(p.cur.role, p.cur.level))}${p.cur.acting ? ' (v.b.)' : ''}, ${esc(on(p.cur.org))}` : ''}</p></div><button id="dx" type="button" aria-label="Yopish">✕</button></header>
   <div class="in"><dl><div><dt>Holati</dt><dd><span class="st ${c}" style="color:inherit">${esc(t)}</span></dd></div>${age ? `<div><dt>Yoshi</dt><dd>${age}</dd></div>` : ''}<div><dt>Tashkilotlararo oʻtish</dt><dd>${p.mv.length || 'Qayd etilmagan'}</dd></div><div><dt>Eʼlonlar</dt><dd>${new Set(p.ev.map(e => e.i)).size} ta</dd></div>${p.alt.length ? `<div><dt>Eʼlonlardagi boshqa yozilishi</dt><dd>${p.alt.map(a => esc(tr(a))).join(', ')}</dd></div>` : ''}</dl>
   <h3>Tegishli postlar</h3><ul id="tl">${[...p.ev].reverse().map(e => `<li class="${e.k}-"><time datetime="${e.d}">${dt(e.d)}</time> · ${{in: e.t ? 'Faoliyatini davom ettiradi' : e.v ? 'Yangi tashkilotga oʻtdi' : 'Tayinlandi / saylandi', out: 'Lavozimdan ketdi', bday: `Tugʻilgan kun eʼloni (${e.y} yosh)`}[e.k]}<br><b>${esc(on(e.o))}</b>, ${esc(role(e.r, e.l))}${e.a ? ' (v.b.)' : ''}${e.f && e.f[0] !== e.o ? `<span class="sm">${e.s ? 'Asosiy ish joyi' : 'Avvalgi joyi'}: ${esc(on(e.f[0]))}, ${esc(role(e.f[1]))}</span>` : ''}${e.m ? '<span class="sm">Markaziy bank kelishuvidan soʻng kuchga kiradi</span>' : ''}<q>${esc(D.posts[e.i] ?? '')} <a href="${url(e.i)}" target="_blank" rel="noopener">Post №${e.i}</a></q></li>`).join('')}</ul></div>`;
   hideTip(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('dx').onclick = () => dlg.close();

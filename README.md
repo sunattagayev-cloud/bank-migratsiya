@@ -92,10 +92,13 @@ t.me/s/kanal ──> src/scraper.py ──> data/posts.json ──> src/extracto
 ```json
 {
   "aliases": {"Notoʻgʻri Yozilgan Ism": "Тўғри Ёзилган Исм"},
+  "latin": {"Рафал Ющак": "Rafal Juszczak"},
   "posts": {"391": [{"kind": "in", "name": "Хасан Равшанович Мирзажонов", "org": "kapital", "role": "Бошқарув раиси ўринбосари"}]},
   "skip_posts": [123]
 }
 ```
+
+`latin`: shaxs ismining lotincha yozilishini qoʻlda belgilaydi (chapda kirillcha, dashboarddagi kabi).
 
 `kind`: `in` tayinlov, `out` ketish, `bday` tugʻilgan kun. `org` kodi `src/orgs.json` dan olinadi. Yangi bank paydo boʻlsa, avtomatik qoʻshiladi va `review.json` da eslatiladi.
 
