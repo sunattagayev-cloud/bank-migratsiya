@@ -55,6 +55,10 @@ class Scraper(unittest.TestCase):
         (_, img), = S.parse_page(msg(5, "x", photo=False), "kanal")
         self.assertIsNone(img)
 
+    def test_service_messages_skipped(self):
+        html = msg(1, "x").replace("🏦", "").replace(" x<br/>", "Channel created<br/>") + msg(3, "y").replace("text_not_supported_wrap", "service_message")
+        self.assertEqual(S.parse_page(html, "kanal"), [])
+
     def test_full_then_incremental(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(S.time, "sleep"):
             f = Fake(range(1, 10))

@@ -164,7 +164,7 @@ if (!D) $('title').textContent = 'Maʼlumot topilmadi. Avval python run.py buyru
 else {
 /* ---------- yozuv: kirill -> lotin ---------- */
 const T = {а:'a',б:'b',в:'v',г:'g',д:'d',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'ʼ',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ё:'yo',ў:'oʻ',қ:'q',ғ:'gʻ',ҳ:'h'};
-const lat = s => String(s ?? '').replace(/Дж/g, 'Ж').replace(/дж/g, 'ж').replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, (c, i, all) => {
+const lat = s => String(s ?? '').replace(/Дж/g, 'Ж').replace(/(?<![аеёиоуўэюя](?=джон(?![а-яёўқғҳ])))дж/g, 'ж').replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, (c, i, all) => {
   const l = c.toLowerCase(), up = c !== l, p = (all[i-1] || ' ').toLowerCase();
   let o = l === 'е' ? (/[аеёиоуўэюяъь]/.test(p) || !/[а-яёўқғҳ]/.test(p) ? 'ye' : 'e') : l === 'ъ' && /е/i.test(all[i+1] || '') ? '' : T[l];
   if (!up) return o;

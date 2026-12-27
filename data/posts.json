@@ -4680,7 +4680,7 @@
   "channel": "bankmoliya_tayinlov",
   "id": 11,
   "date": "2025-04-11 10:17:32",
-  "text": "Channel name was changed to «Банк-молия ва финтехдаги тайинловлар»",
+  "text": null,
   "views": null,
   "image_path": null,
   "reactions": {}
@@ -4725,7 +4725,7 @@
   "channel": "bankmoliya_tayinlov",
   "id": 6,
   "date": "2025-04-09 07:02:27",
-  "text": "Channel name was changed to «Банк-молия ва финтехдаги тайинловлар | ўзгаришлар | табриклар»",
+  "text": null,
   "views": null,
   "image_path": null,
   "reactions": {}
@@ -4734,7 +4734,7 @@
   "channel": "bankmoliya_tayinlov",
   "id": 5,
   "date": "2025-04-08 13:52:43",
-  "text": "Channel name was changed to «| Тайинлов | Ўзгариш | Табрик | — Банк-молия ва финтех»",
+  "text": null,
   "views": null,
   "image_path": null,
   "reactions": {}
@@ -4743,19 +4743,9 @@
   "channel": "bankmoliya_tayinlov",
   "id": 3,
   "date": "2025-04-08 13:50:40",
-  "text": "Channel name was changed to «Тайинлов | Ўзгариш | Табрик — Банк-молия ва финтех»",
+  "text": null,
   "views": null,
   "image_path": null,
   "reactions": {}
- },
- {
-  "channel": "bankmoliya_tayinlov",
-  "id": 1,
-  "date": "2023-12-08 15:41:19",
-  "text": "Channel created",
-  "views": null,
-  "image_path": null,
-  "reactions": {},
-  "reply_to": null
  }
 ]

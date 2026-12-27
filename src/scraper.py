@@ -19,6 +19,10 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
       "Accept-Language": "uz,ru;q=0.8,en;q=0.6"}
 
 
+# "Channel created", "Channel name was changed to ..." - e'lon emas, Telegramning xizmat xabari
+SERVICE = re.compile(r"^(?:Channel (?:created|name was changed|photo (?:updated|removed))|.{0,80} pinned )")
+
+
 class ScrapeError(RuntimeError):
     pass
 
@@ -54,7 +58,7 @@ def parse_page(html, channel):
     out = []
     for box in BeautifulSoup(html, "lxml").select(".tgme_widget_message[data-post]"):
         ch, _, mid = box["data-post"].partition("/")
-        if ch.lower() != channel.lower() or not mid.isdigit():
+        if ch.lower() != channel.lower() or not mid.isdigit() or "service_message" in box.get("class", []):
             continue
         reply = box.select_one("a.tgme_widget_message_reply")
         reply_to = None
@@ -71,6 +75,8 @@ def parse_page(html, channel):
             for br in body.find_all("br"):
                 br.replace_with("\n")
             text = body.get_text().strip() or None
+        if text and SERVICE.match(text):
+            continue
         ph = box.select_one("a.tgme_widget_message_photo_wrap")
         m = re.search(r"background-image:\s*url\(['\"]?([^'\")]+)", ph.get("style", "")) if ph else None
         reactions = {}
