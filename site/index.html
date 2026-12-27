@@ -123,19 +123,20 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offs
 @media(max-width:600px){#people .row label{flex-basis:44%}#people .row label:first-child{flex-basis:100%}#top .row label:last-of-type{flex:1 1 100%}#org{width:100%}}
 #cnt{margin:18px 0 12px;color:var(--mut)}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
-.card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-content:start;padding:16px;text-align:start;border:1px solid var(--rule);border-radius:8px;background:var(--bg);min-height:150px;line-height:1.4}
-.card:hover{border-color:var(--in)}.card .ph{grid-row:span 4}
+.card{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:start;border:1px solid var(--rule);border-radius:10px;background:var(--bg);line-height:1.4}
+.card:hover{border-color:var(--in)}.card .ph{width:100%;height:auto;aspect-ratio:4/3;border-radius:0;font-size:52px;flex:none}.card .tx{display:grid;gap:5px;padding:14px 16px 16px}
+@media(max-width:600px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .tx{padding:10px 12px 14px}.card b{font-size:15px}}
 .ph{width:64px;height:76px;border-radius:6px;object-fit:cover;object-position:50% 15%;background:var(--green);color:var(--lime);display:grid;place-items:center;font:700 22px "Inter Tight",Inter,sans-serif}
 .card b{font-weight:600}.card .role{font-size:15px}.card .path{font-size:14px;color:var(--mut)}.card .path em{font-style:normal;color:var(--out);font-weight:600}
 .st{font-size:14px;color:var(--mut)}.st::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--in)}.st.q::before{background:var(--out)}.st.n::before{background:none;border:2px solid var(--mut)}
 dialog{border:0;border-radius:10px;padding:0;width:min(720px,calc(100vw - 24px));max-height:min(88vh,900px);background:var(--bg);color:var(--ink);box-shadow:0 20px 70px #0007}dialog::backdrop{background:#001f1ab8}
-#dlg header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;padding:22px;background:var(--green);color:#fff;align-items:start}#dlg header .ph{width:96px;height:116px;font-size:32px;background:#ffffff1f}
+#dlg header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;padding:22px;background:var(--green);color:#fff;align-items:start}#dlg header .ph{width:264px;height:198px;font-size:56px}#dlg header span.ph{background:#ffffff1f}
 #dlg header h2{font-size:27px}#dlg header p{color:#d5e4df;margin-top:6px}#dlg header button{background:none;border-color:#ffffff59;color:#fff;width:44px;padding:0;font-size:20px}
 #dlg .in{padding:22px}#dlg dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--rule)}#dlg dt{font-size:14px;color:var(--mut)}#dlg dd{margin:2px 0 0;font-weight:600}
 #tl{list-style:none;margin:16px 0 0;padding:0}#tl li{position:relative;padding:0 0 20px 26px;border-inline-start:2px solid var(--rule);margin-inline-start:6px}#tl li:last-child{border-color:transparent;padding-bottom:0}
 #tl li::before{content:"";position:absolute;inset-inline-start:-8px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--mut)}#tl .in-::before{background:var(--in);border-color:var(--in)}#tl .out-::before{background:var(--out);border-color:var(--out)}
 #tl time{font-size:14px;color:var(--mut)}#tl q{display:block;quotes:none;font-size:14px;color:var(--mut);margin-top:4px;overflow-wrap:anywhere}
-@media(max-width:520px){#dlg header{grid-template-columns:auto minmax(0,1fr);position:relative;padding:18px}#dlg header button{position:absolute;right:10px;top:10px}#dlg header h2{font-size:22px;padding-right:44px}#dlg header .ph{width:72px;height:88px}}
+@media(max-width:620px){#dlg header{grid-template-columns:minmax(0,1fr);position:relative;padding:0 0 18px;gap:14px}#dlg header>div{padding-inline:18px}#dlg header button{position:absolute;right:10px;top:10px;background:#00332ce0}#dlg header h2{font-size:23px}#dlg header .ph{width:100%;height:auto;aspect-ratio:3/2;border-radius:0}}
 </style>
 <section id="people" class="band">
   <h2>Shaxsiy kartochkalar</h2>
@@ -333,14 +334,14 @@ function people() {
   A.sort((a, b) => so === 'n' ? nm(a).split(' ').at(-1).localeCompare(nm(b).split(' ').at(-1)) : so === 'm' ? b.mv.length - a.mv.length || (b.last > a.last ? 1 : -1) : b.last === a.last ? b.id - a.id : b.last > a.last ? 1 : -1);
   $('cnt').textContent = `${A.length} ta shaxs`;
   $('cards').innerHTML = A.slice(0, S.n).map(p => { const [c, t] = status(p), w = path(p);
-    return `<button class="card" type="button" data-p="${p.id}">${pic(p)}<b>${esc(nm(p))}</b><span class="role">${p.cur ? `${esc(on(p.cur.org))}<span class="sm">${esc(role(p.cur.role, p.cur.level))}${p.cur.acting ? ' (v.b.)' : ''}</span>` : ''}</span>${w.length ? `<span class="path">${w.map(k => esc(os(k))).join(' <em>→</em> ')}</span>` : ''}<span class="st ${c}">${esc(t)}</span></button>`; }).join('') || '<p>Hech kim topilmadi. Qidiruv yoki filtrni oʻzgartirib koʻring.</p>';
+    return `<button class="card" type="button" data-p="${p.id}">${pic(p)}<span class="tx"><b>${esc(nm(p))}</b><span class="role">${p.cur ? `${esc(on(p.cur.org))}<span class="sm">${esc(role(p.cur.role, p.cur.level))}${p.cur.acting ? ' (v.b.)' : ''}</span>` : ''}</span>${w.length ? `<span class="path">${w.map(k => esc(os(k))).join(' <em>→</em> ')}</span>` : ''}<span class="st ${c}">${esc(t)}</span></span></button>`; }).join('') || '<p>Hech kim topilmadi. Qidiruv yoki filtrni oʻzgartirib koʻring.</p>';
   $('cmore').hidden = A.length <= S.n; $('cmore').textContent = `Yana koʻrsatish (${A.length - S.n} ta qoldi)`;
 }
 const dlg = $('dlg');
 function card(id) {
   const p = P[id]; if (!p) return; const [c, t] = status(p), age = p.by ? +today.slice(0, 4) - p.by - (today.slice(5) < p.bd ? 1 : 0) : null;
   dlg.innerHTML = `<header>${pic(p)}<div><h2 id="dn">${esc(nm(p))}</h2><p>${p.cur ? `${esc(role(p.cur.role, p.cur.level))}${p.cur.acting ? ' (v.b.)' : ''}, ${esc(on(p.cur.org))}` : ''}</p></div><button id="dx" type="button" aria-label="Yopish">✕</button></header>
-  <div class="in"><dl><div><dt>Holati</dt><dd><span class="st ${c}" style="color:inherit">${esc(t)}</span></dd></div>${age ? `<div><dt>Yoshi</dt><dd>${age}</dd></div>` : ''}<div><dt>Tashkilotlararo oʻtish</dt><dd>${p.mv.length || 'Qayd etilmagan'}</dd></div><div><dt>Eʼlonlar</dt><dd>${new Set(p.ev.map(e => e.i)).size} ta</dd></div>${p.alt.length ? `<div><dt>Eʼlonlardagi boshqa yozilishi</dt><dd>${p.alt.map(a => esc(tr(a))).join(', ')}</dd></div>` : ''}</dl>
+  <div class="in"><dl><div><dt>Holati</dt><dd><span class="st ${c}" style="color:inherit">${esc(t)}</span></dd></div>${age ? `<div><dt>Yoshi</dt><dd>${age}</dd></div>` : ''}<div><dt>Tashkilotlararo oʻtish</dt><dd>${p.mv.length || 'Qayd etilmagan'}</dd></div><div><dt>Eʼlonlar</dt><dd>${new Set(p.ev.map(e => e.i)).size} ta</dd></div>${p.alt.length ? `<div style="grid-column:1/-1"><dt>Eʼlonlardagi boshqa yozilishi</dt><dd>${p.alt.map(a => esc(tr(a))).join(', ')}</dd></div>` : ''}</dl>
   <h3>Tegishli postlar</h3><ul id="tl">${[...p.ev].reverse().map(e => `<li class="${e.k}-"><time datetime="${e.d}">${dt(e.d)}</time> · ${{in: e.t ? 'Faoliyatini davom ettiradi' : e.v ? 'Yangi tashkilotga oʻtdi' : 'Tayinlandi / saylandi', out: 'Lavozimdan ketdi', bday: `Tugʻilgan kun eʼloni (${e.y} yosh)`}[e.k]}<br><b>${esc(on(e.o))}</b>, ${esc(role(e.r, e.l))}${e.a ? ' (v.b.)' : ''}${e.f && e.f[0] !== e.o ? `<span class="sm">${e.s ? 'Asosiy ish joyi' : 'Avvalgi joyi'}: ${esc(on(e.f[0]))}, ${esc(role(e.f[1]))}</span>` : ''}${e.m ? '<span class="sm">Markaziy bank kelishuvidan soʻng kuchga kiradi</span>' : ''}<q>${esc(D.posts[e.i] ?? '')} <a href="${url(e.i)}" target="_blank" rel="noopener">Post №${e.i}</a></q></li>`).join('')}</ul></div>`;
   hideTip(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('dx').onclick = () => dlg.close();
   try { history.replaceState(null, '', '#p-' + id); } catch {}
