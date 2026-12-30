@@ -3815,5 +3815,38 @@
   "org": "kapital",
   "role": "Бошқарув раиси ўринбосари",
   "level": "deputy"
+ },
+ {
+  "post": 393,
+  "date": "2026-12-30",
+  "kind": "in",
+  "name": "Шухрат Бахтиерович Аманов",
+  "org": "infin",
+  "role": "Бошқарув раиси ўринбосари",
+  "level": "deputy",
+  "approval": true
+ },
+ {
+  "post": 394,
+  "date": "2026-12-30",
+  "kind": "in",
+  "name": "Бобур Ботирович Парпиев",
+  "org": "orient",
+  "role": "Фахрий раиси",
+  "level": "other"
+ },
+ {
+  "post": 395,
+  "date": "2026-12-30",
+  "kind": "in",
+  "name": "Андрей Акопович Варельджян",
+  "org": "orient",
+  "role": "Кузатув кенгашининг мустақил аъзоси",
+  "level": "board",
+  "frm": {
+   "org": "x_spectrum_collection",
+   "role": "Бош директор"
+  },
+  "side": true
  }
 ]

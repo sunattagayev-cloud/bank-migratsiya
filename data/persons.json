@@ -8985,5 +8985,92 @@
     "i": 391
    }
   ]
+ },
+ {
+  "id": 289,
+  "n": "Шухрат Бахтиерович Аманов",
+  "l": null,
+  "alt": [],
+  "by": null,
+  "bd": null,
+  "ph": "media/bankmoliya_tayinlov/393.jpg",
+  "cur": {
+   "org": "infin",
+   "role": "Бошқарув раиси ўринбосари",
+   "level": "deputy",
+   "date": "2026-12-30",
+   "post": 393,
+   "left": null
+  },
+  "ev": [
+   {
+    "k": "in",
+    "d": "2026-12-30",
+    "o": "infin",
+    "r": "Бошқарув раиси ўринбосари",
+    "l": "deputy",
+    "i": 393,
+    "m": true
+   }
+  ]
+ },
+ {
+  "id": 290,
+  "n": "Бобур Ботирович Парпиев",
+  "l": null,
+  "alt": [],
+  "by": null,
+  "bd": null,
+  "ph": "media/bankmoliya_tayinlov/394.jpg",
+  "cur": {
+   "org": "orient",
+   "role": "Фахрий раиси",
+   "level": "other",
+   "date": "2026-12-30",
+   "post": 394,
+   "left": null
+  },
+  "ev": [
+   {
+    "k": "in",
+    "d": "2026-12-30",
+    "o": "orient",
+    "r": "Фахрий раиси",
+    "l": "other",
+    "i": 394
+   }
+  ]
+ },
+ {
+  "id": 291,
+  "n": "Андрей Акопович Варельджян",
+  "l": null,
+  "alt": [],
+  "by": null,
+  "bd": null,
+  "ph": "media/bankmoliya_tayinlov/395.jpg",
+  "cur": {
+   "org": "x_spectrum_collection",
+   "role": "Бош директор",
+   "level": "chair",
+   "date": "2026-12-30",
+   "post": 395,
+   "left": null
+  },
+  "ev": [
+   {
+    "k": "in",
+    "d": "2026-12-30",
+    "o": "orient",
+    "r": "Кузатув кенгашининг мустақил аъзоси",
+    "l": "board",
+    "i": 395,
+    "s": true,
+    "f": [
+     "x_spectrum_collection",
+     "Бош директор"
+    ]
+   }
+  ]
  }
 ]
